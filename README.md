@@ -20,6 +20,6 @@ GitHub: Settings > Pages > Deploy from a branch > `main` / `(root)`. No plano gr
 ```
 pip install playwright && playwright install chromium
 python testes/preparar.py
-python testes/familia.py   # 4 celulares simulados jogam os três jogos
+python testes/familia.py   # 4 celulares simulados jogam os três jogos (ou só um: familia.py nave)
 python testes/quedas.py    # asteroide, sabotagem, quedas e recargas
 ```

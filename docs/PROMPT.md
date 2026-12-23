@@ -32,7 +32,7 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 - Termina quando todos chegam ou 25 s depois do primeiro.
 
 ## Visual
-Cores chapadas e fortes, uma por jogo: amarelo no saguão, vermelho na batata, azul-noite na nave e verde na corrida. Títulos em Lilita One, textos em Nunito. Cenas em 3D simples no estilo Overcooked: bonecos cabeçudos com braços, praça de festa, galpão, brinquedos e câmera de cima. `libs/mini3d.js` desenha, `libs/bonecos.js` monta as cenas e `libs/modelos.js` traz as peças. Toda peça encosta em outra: nada flutua solto. Botões grossos, com borda branca e sombra dura. Sem 3D no aparelho, valem os desenhos em SVG e canvas. Som e vibração gerados no aparelho.
+Tudo se passa em um galpão de madeira: piso e paredes de tábua, fardos, caixotes de laranja, bandeirinhas e lampiões. Títulos em placas penduradas por corda, textos e botões em papel, com sombra dura. Botão vermelho é a ação principal, amarelo a segunda, papel o resto. No saguão, os três jogos são cartazes presos em um trilho (vermelho na batata, azul-noite na nave, verde na corrida): toca-se no cartaz para escolher e em Jogar para começar. O nome de cada pessoa acompanha o seu boneco. Títulos em Lilita One, textos em Nunito. Cenas em 3D simples no estilo Overcooked: bonecos cabeçudos com braços, brinquedos e câmera de cima. `libs/mini3d.js` desenha, `libs/bonecos.js` monta as cenas e `libs/modelos.js` traz as peças. Toda peça encosta em outra: nada flutua solto. Sem 3D no aparelho, valem os desenhos em SVG e canvas. Som e vibração gerados no aparelho.
 
 ## Pronto quando
 1. Os testes de `testes/` passam sem erro.

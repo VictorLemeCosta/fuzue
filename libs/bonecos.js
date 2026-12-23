@@ -85,5 +85,12 @@ window.Bonecos = (() => {
     caixote(g, -.75, .25, .95, .5); caixote(g, L + .75, .1, .95, -.4); feno(g, -1.0, P * .62, 0, 1.2); feno(g, L + 1.05, P * .7, 0, 1.9); arbusto(g, -1.6, P + 1.1, 1.1); arbusto(g, L + 1.5, P + 1.4, 1.2, 2); arbusto(g, m - .4, P + 3.1, 1.1, 1); arvore(g, L + 2.6, P + 3.4, 1.2, 1); arvore(g, -2.6, P + 3.8, 1.2, 3); galinha(g, L + .5, P + 1.9, t * .5);
     cerca(g, m - 8, m - 3.5, f - 1.9); cerca(g, m + 3.5, m + 8, f - 1.9);
   }
-  return { gente, batata, nave, kart, arvore, arbusto, barraca, caixote, feno, lama, galinha, caixa, turbo, chegada, asteroide, planeta, mesa, degrau, varal, mastro, cerca, confete, fumaca, explosao, festa, sombra, acaso, chama };
+  /* galpão de madeira: parede de tábuas ao fundo (z), varal com lampiões e fardos em volta de um chão larg×prof */
+  function luzes(g, x0, x1, y, z, t, n = 6) { varal(g, x0, x1, y, z, t, Math.round((x1 - x0) * 1.7), .5); for (let i = 1; i < n; i++) { const a = i / n; g.guarda().vai(x0 + (x1 - x0) * a, y - Math.sin(a * PI) * .5, z + .02).rz(Math.sin(t / 700 + i) * .06).esc(1.25).m('lampiao').volta(); } }
+  function parede(g, L, z) { for (let k = -8, x; (x = L / 2 + k * .9) < L / 2 + 8; k++) g.f('caixa', k & 1 ? '#9a5a30' : '#8a4d28', x, 2.4, z, .88, 4.9, .14); for (const y of [.5, 2.6, 4.6]) g.f('caixa', '#6b3a1e', L / 2, y, z + .12, 16, .26, .12); }
+  function galpao(g, L, P, t, o = {}) {
+    const z = -2.5 - (o.fundo || 0), y = o.y || 3.2; parede(g, L, z); luzes(g, L / 2 - 4, L / 2 + 4, y, z + 1, t);
+    feno(g, -.6, z + 1.1, 0, .3); feno(g, -.3, z + 1, .65, -.2); caixote(g, L + .4, z + 1.3, 1.15, -.3); feno(g, L + 1.7, z + 1.1, 0, -.4); feno(g, -1.3, P * .7, 0, 1.2); caixote(g, L + 1.25, P * .75, 1.1, .4);
+  }
+  return { gente, batata, nave, kart, arvore, arbusto, barraca, caixote, feno, lama, galinha, caixa, turbo, chegada, asteroide, planeta, mesa, degrau, varal, mastro, cerca, confete, fumaca, explosao, festa, galpao, luzes, sombra, acaso, chama };
 })();
