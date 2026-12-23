@@ -11,14 +11,15 @@ with sync_playwright() as p:
     g.goto('http://127.0.0.1:8124/testes/mock.html');P.append(g)
   H=P[0];H.fill('#nome','Victor');H.click('#cria');H.click('#mnao');cod=H.evaluate("location.hash.slice(1)")
   for i,n in((1,'Maria'),(2,'Zé')):P[i].fill('#nome',n);P[i].fill('#cod',cod);P[i].click('#ent')
-  time.sleep(1);H.click('[data-j=nave]');H.click('#jogar');[g.wait_for_selector('#otx',timeout=15000) for g in P];time.sleep(.4);P[1].screenshot(path='n1.png')
+  time.sleep(1);H.click('[data-j=nave]');H.click('#jogar');[g.click('#entendi') for g in P];[g.wait_for_selector('#otx',timeout=15000) for g in P];time.sleep(.4);P[1].screenshot(path='n1.png')
   t=time.time();ok=False
-  while time.time()-t<45:
+  while time.time()-t<110:
     if P[1].evaluate("(document.querySelector('#ast')?.style.display)")=='flex':ok=True;break
     k=globals().get('k',0)+1;o=P[k%3].evaluate("document.querySelector('#otx')?.textContent||'~'")
     for q in P:q.evaluate("""o=>{for(const c of document.querySelectorAll('.ctl')){const n=c.querySelector('h3').textContent;if(!o.includes(n))continue;const v=o.match(/no (\\d)!$/);if(v&&c.querySelector('.nv'))c.querySelector(`[data-n="${v[1]}"]`).click();else c.querySelector('button').click()}}""",o)
-    time.sleep(1.9)
+    time.sleep(.5)
   print('asteroide',ok);P[1].screenshot(path='n2.png')
+  [g.wait_for_selector('#asb',state='visible',timeout=3000) for g in P] if ok else print('SEM ASTEROIDE')
   for g in P:g.evaluate("for(let i=0;i<12;i++)document.querySelector('#asb').dispatchEvent(new PointerEvent('pointerdown'))")
   time.sleep(1.2);print('ast fechou',P[1].evaluate("getComputedStyle(document.querySelector('#ast')).display"),P[1].evaluate("document.querySelector('#aviso').textContent"))
   # jogador recarrega no meio e volta

@@ -24,10 +24,21 @@ python testes/familia.py   # 4 celulares simulados jogam os três jogos (ou só 
 python testes/quedas.py    # asteroide, sabotagem, quedas e recargas
 ```
 
+## Músicas
+
+De Kevin MacLeod ([incompetech.com](https://incompetech.com)), sob a licença [Creative Commons Atribuição 4.0](https://creativecommons.org/licenses/by/4.0/). As faixas foram convertidas para mono e 80 kbps.
+
+- "Monkeys Spinning Monkeys": saguão (`musica/saguao.mp3`)
+- "Sneaky Snitch": Batata-Bomba (`musica/bomba.mp3`)
+- "Hyperfun": Nave em Pane (`musica/nave.mp3`)
+- "Pixel Peeker Polka - faster": Corrida Maluca (`musica/corrida.mp3`)
+
+A licença exige manter este crédito e o da tela inicial.
+
 ## Aplicativo Android
 
 ```
 python android/gerar.py   # monta e assina fuzue.apk (precisa do Android SDK e do JDK)
 ```
 
-Mudanças em `index.html` e `libs/` chegam ao aplicativo pelo site, sem gerar outro APK. Só gere de novo se mudar algo em `android/`, e aumente o `versionCode`. A chave de assinatura fica em `android/chave/`, fora do Git: guarde uma cópia.
+Mudanças em `index.html`, `libs/` e `musica/` chegam ao aplicativo pelo site, sem gerar outro APK. Só gere de novo se mudar algo em `android/`, e aumente o `versionCode`. A chave de assinatura fica em `android/chave/`, fora do Git: guarde uma cópia.

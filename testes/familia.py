@@ -24,7 +24,7 @@ with sync_playwright() as p:
   def js(g,x,a=None): return g.evaluate(x,a)
   if 'bomba' in JOGOS:
     # ---- bomba
-    H.click('[data-j=bomba]');H.click('#jogar');t=time.time();shots=set();boom=0;passes=0
+    H.click('[data-j=bomba]');H.click('#aj');H.click('[data-v=curto]');H.click('#mnao');H.click('#jogar');t=time.time();shots=set();boom=0;passes=0
     while time.time()-t<240:
       if H.locator('#dnovo').count():break
       for g in JO:
@@ -49,8 +49,8 @@ with sync_playwright() as p:
     TV.screenshot(path='s_bfim.png')
   if 'nave' in JOGOS:
     # ---- nave
-    H.locator('#outro').count() and H.click('#outro');time.sleep(.5);H.click('[data-j=nave]');H.click('#jogar');t=time.time();sh=0;lv='';
-    while time.time()-t<75:
+    H.locator('#outro').count() and H.click('#outro');time.sleep(.5);H.click('[data-j=nave]');H.click('#jogar');[g.click('#entendi') for g in JO];t=time.time();sh=0;lv='';
+    while time.time()-t<90:
       ords=[js(g,"document.querySelector('#otx')?.textContent||''") for g in JO]
       ast=js(H,"getComputedStyle(document.querySelector('#ast')||document.body).display=='flex'&&!!document.querySelector('#ast')")
       if ast:
@@ -64,7 +64,7 @@ with sync_playwright() as p:
       time.sleep(.35)
     print('nave',lv,'casco',js(H,"document.querySelector('#hp')?.style.width"))
     t=time.time()
-    while time.time()-t<150 and not H.locator('#dnovo').count():time.sleep(1)
+    while time.time()-t<200 and not H.locator('#dnovo').count():time.sleep(1)
     print('nave parada morreu em',round(time.time()-t),'s');H.screenshot(path='s_nfim.png')
   if 'corrida' in JOGOS:
     # ---- corrida
@@ -74,6 +74,7 @@ with sync_playwright() as p:
       k+=1
       if k in(12,30,45):P[k%N].screenshot(path=f's_c{k}.png');TV.screenshot(path='s_ctv.png')
       time.sleep(.5)
+    if not re.search(r'\d,\d s',js(H,"document.body.innerText")):errs.append('CORRIDA: ninguem chegou ao fim')
     d=time.time()-t;e1=[js(g,'window.__env') for g in P]
     print('corrida',round(d),'s env/s',[round((a-z)/d,1) for a,z in zip(e1,e0)],'max bytes',[js(g,'window.__max') for g in P]);H.screenshot(path='s_cfim.png')
   P[1].evaluate("document.querySelector('#sair').click()");print('ERROS',set(errs))
