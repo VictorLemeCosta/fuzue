@@ -1,6 +1,6 @@
 # Fuzuê
 
-Três jogos para a família jogar junto, cada um no seu celular: **Batata-Bomba**, **Nave em Pane** e **Corrida Maluca**.
+Quatro jogos para a família jogar junto, cada um no seu celular: **Batata-Bomba**, **Nave em Pane**, **Corrida Maluca** e **Cozinha em Apuros**.
 
 Uma pessoa cria a sala; as outras entram pelo QR code ou pelo código de 4 letras. Não há instalação nem etapa de build: é o `index.html` mais a pasta `libs`.
 
@@ -18,4 +18,5 @@ pip install playwright && playwright install chromium
 python testes/preparar.py
 python testes/familia.py   # 4 celulares simulados jogam os três jogos
 python testes/quedas.py    # asteroide, sabotagem, quedas e recargas
+python testes/cozinha.py   # robôs cozinham juntos em 3D
 ```
