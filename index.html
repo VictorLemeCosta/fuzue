@@ -5,6 +5,7 @@
 <title>Fuzuê</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7e4a29">
+<meta name="robots" content="noindex">
 <meta name="description" content="Três jogos para a família toda jogar junto, cada um no seu celular.">
 <meta property="og:title" content="Fuzuê"><meta property="og:description" content="Três jogos para a família toda jogar junto, cada um no seu celular."><meta property="og:image" content="https://victorlemecosta.github.io/fuzue/icones/512.png">
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><meta name="apple-mobile-web-app-title" content="Fuzuê">
@@ -37,7 +38,7 @@ button:focus-visible,input:focus-visible,.selfie:focus-within{outline:4px solid 
 .b.q{background:var(--tq);color:#fff;box-shadow:0 6px 0 var(--tq2),inset 0 0 0 3px rgba(255,255,255,.28)}
 .b.w{background:var(--papel2);box-shadow:0 6px 0 #c9a56c}
 .b.p{min-height:48px;font-size:18px}.b.gg{min-height:66px;font-size:29px}
-.b:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.42)}
+a.b{text-decoration:none;text-align:center}.b:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.42)}
 .lk{background:none;font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0}
 input[type=text]{width:100%;min-height:56px;border:0;border-radius:12px;background:var(--papel2);box-shadow:inset 0 4px 0 #d9bd85;color:var(--ink);padding:6px 14px 2px;font-size:20px;user-select:text;-webkit-user-select:text}
 input::placeholder{color:#7a5636;opacity:1}
@@ -46,8 +47,9 @@ input::placeholder{color:#7a5636;opacity:1}
 .l{display:flex;gap:12px;align-items:center}.g{flex:1}.c{text-align:center}.col{display:flex;flex-direction:column;gap:13px}
 .av{display:inline-grid;place-items:center;border-radius:30%;color:#fff;font-family:var(--ti);font-weight:400;background-size:cover;background-position:center;box-shadow:0 0 0 2px var(--papel);flex:none;width:var(--s);height:var(--s);font-size:calc(var(--s)*.56);line-height:1}
 .topo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;position:relative;z-index:2}
-.topo .t{font-size:clamp(22px,6.6vw,28px)}.topo .t:empty{visibility:hidden}.topo .ol{font-size:clamp(25px,7.6vw,31px)}
+.topo .t{font-size:clamp(19px,5.7vw,28px)}.topo .t:empty{visibility:hidden}.topo .ol{font-size:clamp(25px,7.6vw,31px)}
 .mini{flex:none;background:var(--papel);color:var(--ink);box-shadow:0 5px 0 var(--esc),inset 0 0 0 3px var(--borda);border-radius:12px;min-height:46px;padding:7px 15px 5px;font:400 17px/1 var(--ti)}
+.mus{padding:0;width:46px;display:grid;place-items:center}.commus .mus .nao{display:none}#app>.mus{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));z-index:3}.dts{display:flex;gap:9px;flex:none}
 .mini:active{transform:translateY(4px);box-shadow:0 1px 0 var(--esc)}
 .cheio{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center}
 #aviso{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 0 0 3px var(--papel);z-index:50;display:none;max-width:92vw;text-align:center}
@@ -64,7 +66,6 @@ input::placeholder{color:#7a5636;opacity:1}
 #qr{flex:none;width:84px;padding:0;background:none}.conv{padding:12px 13px;display:flex;gap:10px;align-items:center}.conv p{font-size:14px;line-height:1.2}.conv .t{font-size:clamp(30px,9.8vw,40px);letter-spacing:1px}.conv .b{width:auto;padding-inline:11px;font-size:17px}
 #convite{display:grid;gap:12px}#convite h2{font-size:clamp(24px,7.4vw,30px)}#convite p{font-size:16px;line-height:1.3;overflow-wrap:anywhere}#convite p b{font:400 25px/1 var(--ti);letter-spacing:1px}#convite .rots{min-height:29px;align-items:center}
 .qrg svg{width:80%!important;margin:10%}.qrg{background:#fff;border-radius:14px;width:min(100%,100dvh - 390px);min-width:190px;justify-self:center}
-.lks{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;margin:-4px 0 -6px}[hidden]{display:none!important}
 /* etiquetas com nome: presas aos bonecos no 3D, em lista sem ele */
 .rots{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
 .rots>div{display:inline-flex;align-items:center;gap:5px;background:var(--c);color:#fff;border-radius:9px;padding:4px 8px;font-size:14px;line-height:1.1;white-space:nowrap;box-shadow:0 0 0 3px var(--papel)}
@@ -144,6 +145,7 @@ input::placeholder{color:#7a5636;opacity:1}
 <script src="libs/mini3d.js"></script>
 <script src="libs/modelos.js"></script>
 <script src="libs/bonecos.js"></script>
+<script src="libs/musica.js"></script>
 <script>
 {
 'use strict';
@@ -169,6 +171,15 @@ let AC;const som={
   ok(){this.t(660,.09);setTimeout(()=>this.t(990,.13),80)},ruim(){this.t(170,.25,'sawtooth',.1,80)},
   boom(){if(!AC||AC.state!=='running')return;const n=AC.sampleRate*1.1,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.4);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.7;s.connect(f).connect(g).connect(AC.destination);s.start();this.t(120,.7,'sine',.4,30)},
   vence(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>this.t(f,.2,'triangle',.18),i*130))}};
+/* trilha: toca em um aparelho por sala (telão, ou anfitrião se não houver telão); os outros ligam no botão se quiserem */
+let mus;const comMusica=()=>guarda.get('musica')??(papel?papel==='tv'||papel==='host'&&!H.tv:!salaDoLink());
+function trilha(){const c=comMusica();if(document.body.classList.contains('commus')!==c){document.body.classList.toggle('commus',c)}
+  if(!AC||AC.state!=='running'||typeof Musica==='undefined')return;let k='festa',v=1;
+  if(papel&&!S)k='';else if(papel&&S.g!=='lobby'&&S.f!=='fim'){k=S.g;if(S.g==='bomba'){if(S.f==='boom')k='';else if(S.f!=='intro'&&S.t0)v=1+.5*clamp((hora()-S.t0)/22000,0,1)}else if(S.g==='nave')v=S.ast?1.3:Math.min(1.35,1+(S.niv-1)*.05);else if(L.d>COMP*.75)v=1.12}
+  try{mus??=Musica(AC);mus.toca(c&&!document.hidden?k:'',v)}catch{}}
+setInterval(trilha,400);addEventListener('pointerdown',()=>som.liga(),true);document.addEventListener('visibilitychange',trilha);
+addEventListener('click',e=>{if(e.target.closest?.('.mus')){guarda.set('musica',!comMusica());som.liga();trilha()}});
+const MUS='<button class="mini mus" aria-label="Ligar ou desligar a música"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l10-2V16"/><ellipse cx="6.5" cy="18" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.5" cy="16" rx="2.6" ry="2.2" fill="currentColor"/><path class="nao" d="M3 3l18 18" stroke="#cf3520" stroke-width="3.4"/></svg></button>';
 const vibra=p=>{try{navigator.vibrate?.(p)}catch{}};
 let wl;const acorda=async()=>{try{if(document.visibilityState==='visible')wl=await navigator.wakeLock?.request('screen')}catch{}};
 
@@ -203,7 +214,7 @@ function entra(p,cod){
   sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:20}}});
   geral=canal('fuzue-'+cod,noGeral,(ok)=>{if(ok){papel==='host'?(mandaRos(),manda(1)):oi()}});
   if(papel==='host'){
-    H.ps.clear();const v=guarda.get('sala-'+cod);if(v&&Date.now()-v.t<6*36e5)v.ps.forEach(q=>novoJog(q,q.v));
+    H.ps.clear();H.tv=false;const v=guarda.get('sala-'+cod);if(v&&Date.now()-v.t<6*36e5)v.ps.forEach(q=>novoJog(q,q.v));
     novoJog({id:eu.id,nome:eu.nome,foto:eu.foto});S={g:'lobby'};sincRos();pinta();
   }else{if(papel==='jog')meu=canal('fuzue-'+cod+'-'+eu.id,()=>{});clearInterval(tOi);tOi=setInterval(()=>{if(papel==='jog'){ros.some(r=>r.id===eu.id)&&S?meu.manda({t:'pi'}):oi()}else if(!S)oi()},3000);pinta()}
 }
@@ -213,7 +224,7 @@ function sai(msg){if(papel==='host')geral?.manda({t:'fim'});else if(papel==='jog
   document.body.dataset.g='';aoChacoalhar=null;pinta();if(msg)aviso(msg,4000)}
 function noGeral(m){
   if(!m||typeof m!=='object')return;
-  if(papel==='host'){if(m.t==='oi'){if(!m.tv&&typeof m.id==='string'&&m.id!==eu.id&&(H.ps.has(m.id)||H.ps.size<16)){novoJog(m);sincRos()}mandaRos();manda(1)}return}
+  if(papel==='host'){if(m.t==='oi'){if(m.tv)H.tv=true;if(!m.tv&&typeof m.id==='string'&&m.id!==eu.id&&(H.ps.has(m.id)||H.ps.size<16)){novoJog(m);sincRos()}mandaRos();manda(1)}return}
   if(m.t==='ro'){ros=m.p.map(p=>({...p,foto:fotoOk(p.foto),ci:p.ci|0}));chave==='esp'||S?.g==='lobby'?chave='':0;pinta()}
   else if(m.t==='s'){const d=Date.now()-m.s.agora;off=off==null||Math.abs(d-off)>3000?d:Math.min(off,d);ultS=Date.now();novoS(m.s)}
   else if(m.t==='fim')sai('O anfitrião fechou a sala.');
@@ -312,7 +323,7 @@ const batata=`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M128 44q8-2
 const nave=`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M76 150l-10 38 24-14 10 22 10-22 24 14-10-38z" fill="#ffc928"/><path d="M60 100l-36 44 40 6zM140 100l36 44-40 6z" fill="#ff5a3c" stroke="#fff" stroke-width="5"/><path d="M100 8c36 28 48 84 36 144H64C52 92 64 36 100 8z" fill="#e8eef5" stroke="#fff" stroke-width="5"/><circle cx="100" cy="78" r="22" fill="#39b6e8" stroke="#0d3b66" stroke-width="7"/><path d="M66 124h68" stroke="#0d3b66" stroke-width="6"/><path d="M116 44l-12 12 14 6-12 14" stroke="#e63b2e" stroke-width="5" fill="none"/></svg>`;
 const kartS=`<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="14" y="104" width="38" height="62" rx="12" fill="#24160f"/><rect x="148" y="104" width="38" height="62" rx="12" fill="#24160f"/><path d="M44 100h112l10 52q-66 20-132 0z" fill="#e63b2e" stroke="#fff" stroke-width="5"/><circle cx="100" cy="70" r="36" fill="#ffc928" stroke="#fff" stroke-width="5"/><path d="M66 64a36 36 0 0 1 68 0z" fill="#2e7df6"/><circle cx="88" cy="78" r="5" fill="#24160f"/><circle cx="112" cy="78" r="5" fill="#24160f"/><path d="M86 90q14 12 28 0" stroke="#24160f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="82" y="118" width="36" height="24" rx="6" fill="#fff"/></svg>`;
 const JOGOS=[['bomba','Batata-Bomba','Vença o desafio e jogue a bomba para outro antes que exploda.',batata,'#cf3520'],['nave','Nave em Pane','A ordem está na sua tela. O botão, na de outra pessoa. Grite!',nave,'#17395f'],['corrida','Corrida Maluca','Desvie, pegue caixas e jogue ovo em quem está na frente.',kartS,'#12734a']];
-const topo=t=>`<div class="topo"><span class="t">${t}</span><button class="mini" id="sair">${papel==='host'?'Encerrar':'Sair'}</button></div>`;
+const topo=t=>`<div class="topo"><span class="t">${t}</span><span class="dts">${MUS}<button class="mini" id="sair">${papel==='host'?'Encerrar':'Sair'}</button></span></div>`;
 const donoBts=`<div class="l"><button class="b r" id="dnovo" style="flex:1.25">Jogar de novo</button><button class="b" id="outro" style="flex:1">Outro jogo</button></div>`;
 /* etiqueta com o nome; com 3D ela segue o boneco (veja rotulos) */
 const etiq=(id,x='',cl='')=>`<div class="${cl}" data-r="${esc(id)}" style="--c:${corT(id)}">${gente(id).foto?av(id,22):''}<span class="nm">${nome(id)}</span>${x}</div>`;
@@ -334,20 +345,33 @@ function pinta(){
   aoChacoalhar=null;
   ({lobby:tLobby,bomba:tBomba,nave:tNave,corrida:tCorrida})[S.g]?.();
 }
-/* o navegador avisa quando o jogo pode virar aplicativo */
-let instala=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instala=e;const b=$('#inst');if(b)b.hidden=false});addEventListener('appinstalled',()=>{instala=null;const b=$('#inst');if(b)b.hidden=true});
+/* No Android o convite baixa o aplicativo; no iPhone e no computador o jogo abre aqui mesmo. */
+const NOAPP=/FuzueApp\//.test(navigator.userAgent),ANDROID=!NOAPP&&/Android/i.test(navigator.userAgent),APK='fuzue.apk';
+addEventListener('beforeinstallprompt',e=>e.preventDefault());
+const salaDoLink=()=>(location.hash.slice(1).match(/^[A-Za-z]{4}$/)||[''])[0].toUpperCase();
+function baixar(){const h=salaDoLink(),apk=new URL(APK,location.href.split('#')[0]).href;
+  if(!monta('baixar',`<h1 class="placa pend logo">Fuzuê</h1>${cena('capa','flex:1;min-height:110px',batata)}
+  <div class="papel col c"><h2 style="font-size:28px">${h?'Baixe o jogo para entrar na sala '+h:'Baixe o jogo'}</h2><a class="b r gg" id="apk" href="${APK}" download>Baixar o Fuzuê</a>
+  <p style="font-size:16px">Abra o arquivo baixado e toque em Instalar. Se o Android pedir, permita instalar por este navegador.${h?' Depois volte aqui.':''}</p>
+  <a class="b" id="abre" href="intent://sala/${h||'abrir'}#Intent;scheme=fuzue;package=app.fuzue.jogo;S.browser_fallback_url=${encodeURIComponent(apk)};end">${h?'Já instalei, entrar na sala':'Já instalei, abrir o jogo'}</a>
+  <button class="lk" id="nave" style="margin:-4px 0 -6px">Não consegui instalar, jogar aqui</button></div>`))return;
+  $('#nave').onclick=()=>{guarda.set('aqui',1);chave='';pinta()};
+  $('#apk').onclick=()=>guarda.set('baixou',1);
+  if(h&&!guarda.get('baixou')){guarda.set('baixou',1);setTimeout(()=>{if(chave==='baixar')location.href=apk},1200)}}
+/* botão Voltar do Android, chamado pelo aplicativo: true se havia algo para fechar */
+function voltar(){const m=$('#modal');if(m.style.display==='grid'){($('#mnao')||m).click();return true}const b=papel&&$('#sair')||$('#volta');if(b){b.click();return true}return false}
 function casa(){
-  const h=(location.hash.slice(1).match(/^[A-Za-z]{4}$/)||[''])[0].toUpperCase(),v=guarda.get('volta'),vv=v&&Date.now()-v.t<3*36e5&&eu.nome?v:null;
-  if(!monta('casa',`<h1 class="placa pend logo">Fuzuê</h1>${cena('capa','flex:1;min-height:110px',batata)}
+  if(ANDROID&&!guarda.get('aqui'))return baixar();
+  const h=salaDoLink(),v=guarda.get('volta'),vv=v&&Date.now()-v.t<3*36e5&&eu.nome?v:null;
+  if(!monta('casa',`${MUS}<h1 class="placa pend logo">Fuzuê</h1>${cena('capa','flex:1;min-height:110px',batata)}
   <div class="papel col">${vv?`<button class="b r" id="vol">Voltar para a sala ${esc(vv.sala)}</button>`:''}
   <div class="l"><label id="fl" class="selfie" ${eu.foto?`style="background-image:url(${eu.foto})"`:''}><span id="fav">${eu.foto?'':'<svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>'}</span><input type="file" id="foto" accept="image/*" capture="user" aria-label="Tirar selfie"></label><input type="text" class="g" id="nome" maxlength="14" placeholder="Seu nome" autocomplete="off" aria-label="Seu nome" value="${esc(eu.nome)}"></div>
   <div class="l"><input type="text" class="g" id="cod" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala" value="${h}"><button class="b ${vv?'':'r'} g" id="ent">Entrar</button></div>
-  <button class="b" id="cria">Criar uma sala</button><div class="lks"><button class="lk" id="tv">Usar como telão</button><button class="lk" id="inst" ${instala?'':'hidden'}>Instalar no celular</button></div></div>`))return;
+  <button class="b" id="cria">Criar uma sala</button><button class="lk" id="tv" style="margin:-4px 0 -6px">Usar esta tela como telão</button></div>`))return;
   const quem=()=>{const n=$('#nome').value.trim();if(!n){aviso('Primeiro, escreva seu nome.');$('#nome').focus();return false}eu.nome=n.slice(0,14);guarda.set('eu',eu);return true};
   const cod=()=>{const c=$('#cod').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){aviso('Digite as 4 letras da sala.');return ''}return c};
   $('#cria').onclick=()=>{if(quem()){const A='ABCDEFGHJKLMNPRSTUVXZ';entra('host',Array.from({length:4},()=>pick(A)).join(''));convite()}};
   $('#ent').onclick=()=>{let c;if(quem()&&(c=cod()))entra('jog',c)};
-  $('#inst').onclick=async()=>{const i=instala;if(!i)return;instala=null;$('#inst').hidden=true;await i.prompt()};
   $('#tv').onclick=()=>{const c=cod();if(c)entra('tv',c)};
   if(vv)$('#vol').onclick=()=>entra(vv.papel,vv.sala);
   $('#foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const l=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-l)/2,(i.height-l)/2,l,l,0,0,96,96);eu.foto=fotoOk(c.toDataURL('image/jpeg',.65));guarda.set('eu',eu);URL.revokeObjectURL(u);const a=$('#fav');if(a){$('#fl').style.backgroundImage=`url(${eu.foto})`;a.textContent=''}};i.onerror=()=>aviso('Não consegui abrir essa foto.');i.src=u};
@@ -356,14 +380,14 @@ let escolha='';
 /* convite: QR code em tela cheia, com quem já entrou aparecendo na hora */
 const linkSala=()=>location.href.split('#')[0]+'#'+sala;
 const qrSvg=()=>{try{const q=qrcode(0,'M');q.addData(linkSala());q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace('<svg ','<svg aria-hidden="true" style="width:100%;height:auto;display:block" ')}catch{return''}};
-function convite(){const m=$('#modal'),url=linkSala();m.firstElementChild.innerHTML=`<div id="convite"><h2>Aponte a câmera para jogar</h2><div class="qrg" role="img" aria-label="QR code da sala ${esc(sala)}">${qrSvg()}</div><p>Sem câmera? Código <b>${esc(sala)}</b> em<br>${esc(url.replace(/^https?:\/\//,'').replace(/\/?(index\.html)?#.*$/,''))}</p><div class="rots" id="cgente"></div><button class="b r" id="mnao">${papel==='host'?'Escolher o jogo':'Fechar'}</button><button class="b q" id="mlink">Mandar o link</button></div>`;
+function convite(){const m=$('#modal'),url=linkSala();m.firstElementChild.innerHTML=`<div id="convite"><h2>Aponte a câmera e jogue</h2><div class="qrg" role="img" aria-label="QR code da sala ${esc(sala)}">${qrSvg()}</div><p>No Android baixa o jogo, no iPhone abre direto. Código <b>${esc(sala)}</b> em<br>${esc(url.replace(/^https?:\/\//,'').replace(/\/?(index\.html)?#.*$/,''))}</p><div class="rots" id="cgente"></div><button class="b r" id="mnao">${papel==='host'?'Escolher o jogo':'Fechar'}</button><button class="b q" id="mlink">Mandar o link</button></div>`;
   m.style.display='grid';poeGente();$('#mnao').onclick=()=>m.style.display='none';
-  $('#mlink').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'Fuzuê',text:'Vem jogar Fuzuê! Sala '+sala,url});else{await navigator.clipboard.writeText(url);aviso('Link copiado.')}}catch{}}}
+  $('#mlink').onclick=async()=>{try{const txt='Vem jogar Fuzuê! Sala '+sala;if(window.FuzueApp)FuzueApp.envia(txt+' '+url);else if(navigator.share)await navigator.share({title:'Fuzuê',text:txt,url});else{await navigator.clipboard.writeText(url);aviso('Link copiado.')}}catch{}}}
 function poeGente(){const c=$('#cgente');if(!c)return;if(S?.g!=='lobby'){$('#modal').style.display='none';c.closest('#convite').remove();return}
   const o=ros.filter(p=>p.on),h=o.length>8?`<span>${o.length} pessoas na sala</span>`:o.length>1?o.map(p=>etiq(p.id)).join(''):'<span>Esperando alguém entrar…</span>';if(c._h!==h){c._h=h;c.innerHTML=h}}
 function tLobby(){
   const h=papel==='host',on=ros.filter(p=>p.on).length,qual=()=>escolha||(on<2?'corrida':'bomba'),diz=()=>on<2?(qual()==='corrida'?'Treinar sozinho':'Jogar'):'Jogar com os '+on;
-  if(!monta('lobby',`<div class="topo"><h1 class="ol">${h?'Escolha o jogo':'Sala '+esc(sala)}</h1><button class="mini" id="sair">Sair</button></div>
+  if(!monta('lobby',`<div class="topo"><h1 class="ol">${h?'Escolha o jogo':'Sala '+esc(sala)}</h1><span class="dts">${MUS}<button class="mini" id="sair">Sair</button></span></div>
   <div class="trilho"></div><div class="postes">${JOGOS.map(([g,n,d,s,c])=>`<button class="poste" data-j="${g}" title="${d}" ${h?`aria-pressed="${g===qual()}"`:'disabled'}><span style="background:${c}">${ICO[g]?`<img src="${ICO[g]}" alt="">`:s}</span><b>${n.replace('-','-<br>').replace(/ (?=\S+$)/,'<br>')}</b></button>`).join('')}</div>
   ${cena('turma','flex:1;min-height:150px')}<div class="pl rots ${ros.length>8?'':'solto'}">${ros.map(p=>etiq(p.id,p.v?`<i aria-label="${p.v} vitória${p.v>1?'s':''}">★${p.v}</i>`:'',p.on?'':'off')).join('')}</div>
   <div class="papel conv"><button id="qr" aria-label="Ampliar o QR code"></button><div class="g"><p>Aponte a câmera ou digite</p><div class="t">${esc(sala)}</div></div><button class="b q p" id="conv">Mostrar<br>QR code</button></div>
@@ -444,7 +468,7 @@ function tCorrida(){
   const n=Date.now();L.o??={};for(const i of S.r){const p=S.pos[i],o=L.o[i];if(!o)L.o[i]={d:p[0],x:p[0],v:0,l:p[1],t:n};else if(p[0]!==o.d){const dt=(n-o.t)/1000;if(dt>.05)o.v=clamp((p[0]-o.d)/dt,0,140);o.d=p[0];o.t=n;o.l=p[1]}else if(n-o.t>1600)o.v=0}
   if(!jogo){if(monta('c-tv'+S.s,`${cena('pista','position:fixed;inset:0;z-index:-1')}<canvas id="cv" style="pointer-events:none"></canvas><div style="position:relative">${topo('')}</div><div class="cheio" style="position:relative;justify-content:space-between"><h1 id="meio2" class="ol" style="font-size:44px">Valendo!</h1><div class="plc papel">${S.r.map(i=>`<div>${nome(i)}<div class="barra"><span data-b="${esc(i)}">${av(i,24)}</span></div></div>`).join('')}</div></div>`))liga();
     app.querySelectorAll('[data-b]').forEach(e=>e.style.left=`calc((100% - 24px)*${S.pos[e.dataset.b][0]/COMP})`);return}
-  if(monta('c-j'+S.s,`${cena('pista','position:fixed;inset:0;z-index:-1')}<canvas id="cv"></canvas><svg id="ovo" viewBox="0 0 100 160" preserveAspectRatio="none"><path d="M8 22q18-20 34 0t40-6q22 24 2 50t6 46q-22 34-46 18t-34 6q-18-26-4-54T8 22z" fill="#fffdf2"/><circle cx="50" cy="72" r="20" fill="#ffb300"/></svg><div class="hud"><span class="placa t" id="lug"></span><div id="pista" class="papel"><div>${S.r.map(i=>`<span data-b="${esc(i)}">${av(i,28)}</span>`).join('')}</div></div><button class="mini" id="sair">${papel==='host'?'Encerrar':'Sair'}</button></div><div id="meio" class="t ol"></div><button class="dir" id="esq" aria-label="Ir para a esquerda">${seta('←',50)}</button><button class="dir" id="dta" aria-label="Ir para a direita">${seta('→',50)}</button><button class="b r" id="item"></button>`)){
+  if(monta('c-j'+S.s,`${cena('pista','position:fixed;inset:0;z-index:-1')}<canvas id="cv"></canvas><svg id="ovo" viewBox="0 0 100 160" preserveAspectRatio="none"><path d="M8 22q18-20 34 0t40-6q22 24 2 50t6 46q-22 34-46 18t-34 6q-18-26-4-54T8 22z" fill="#fffdf2"/><circle cx="50" cy="72" r="20" fill="#ffb300"/></svg><div class="hud"><span class="placa t" id="lug"></span><div id="pista" class="papel"><div>${S.r.map(i=>`<span data-b="${esc(i)}">${av(i,28)}</span>`).join('')}</div></div>${MUS}<button class="mini" id="sair">Sair</button></div><div id="meio" class="t ol"></div><button class="dir" id="esq" aria-label="Ir para a esquerda">${seta('←',50)}</button><button class="dir" id="dta" aria-label="Ir para a direita">${seta('→',50)}</button><button class="b r" id="item"></button>`)){
     liga();const m=S.pos[eu.id];Object.assign(L,{ob:pistaGera(S.s),d:m[0],l:m[1],x:m[1]-1,v:0,tu:0,le:0,es:false,it:null,vu:S.n,fim:m[2],ov:0,env:0,bat:0,im:{}});
     const cv=$('#cv');cv.onpointerdown=e=>vira(e.clientX<innerWidth/2?-1:1);$('#esq').onpointerdown=()=>vira(-1);$('#dta').onpointerdown=()=>vira(1);$('#item').onclick=usaItem;
     S.r.forEach(i=>{const f=gente(i).foto;if(f){const g=new Image();g.src=f;L.im[i]=g}})}

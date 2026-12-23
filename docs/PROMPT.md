@@ -5,7 +5,8 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 ## Salas
 - Tela inicial: nome (até 14 letras), selfie opcional, criar sala, entrar com código, usar como telão.
 - Código de 4 letras e QR code. Ao criar a sala, o QR code abre em tela cheia e mostra quem já entrou; no saguão, o botão Mostrar QR code abre de novo e permite mandar o link. O link leva o código depois do `#`.
-- O jogo abre direto no navegador e também pode ser instalado (`app.webmanifest` e `icones/`).
+- No Android, o link do convite baixa o aplicativo (`fuzue.apk`); depois de instalar, o botão da mesma página abre o aplicativo já na sala. No iPhone e no computador, o jogo abre no navegador.
+- O aplicativo (`android/`) mostra o jogo do site em tela cheia, para todos terem a mesma versão, e usa a cópia interna se o site não responder.
 - Até 16 celulares. Quem cria é o anfitrião: escolhe o jogo, encerra e recomeça.
 - O telão só assiste. Quem recarrega a página volta para a mesma sala, inclusive o anfitrião.
 - Celular sem sinal por 12 s fica apagado na lista e o jogo segue sem ele.
@@ -33,7 +34,7 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 - Termina quando todos chegam ou 25 s depois do primeiro.
 
 ## Visual
-Tudo se passa em um galpão de madeira: piso e paredes de tábua, fardos, caixotes de laranja, bandeirinhas e lampiões. Títulos em placas penduradas por corda, textos e botões em papel, com sombra dura. Botão vermelho é a ação principal, amarelo a segunda, papel o resto. No saguão, os três jogos são cartazes presos em um trilho (vermelho na batata, azul-noite na nave, verde na corrida): toca-se no cartaz para escolher e em Jogar para começar. O nome de cada pessoa acompanha o seu boneco. Títulos em Lilita One, textos em Nunito. Cenas em 3D simples no estilo Overcooked: bonecos cabeçudos com braços, brinquedos e câmera de cima. `libs/mini3d.js` desenha, `libs/bonecos.js` monta as cenas e `libs/modelos.js` traz as peças. Toda peça encosta em outra: nada flutua solto. Sem 3D no aparelho, valem os desenhos em SVG e canvas. Som e vibração gerados no aparelho.
+Tudo se passa em um galpão de madeira: piso e paredes de tábua, fardos, caixotes de laranja, bandeirinhas e lampiões. Títulos em placas penduradas por corda, textos e botões em papel, com sombra dura. Botão vermelho é a ação principal, amarelo a segunda, papel o resto. No saguão, os três jogos são cartazes presos em um trilho (vermelho na batata, azul-noite na nave, verde na corrida): toca-se no cartaz para escolher e em Jogar para começar. O nome de cada pessoa acompanha o seu boneco. Títulos em Lilita One, textos em Nunito. Cenas em 3D simples no estilo Overcooked: bonecos cabeçudos com braços, brinquedos e câmera de cima. `libs/mini3d.js` desenha, `libs/bonecos.js` monta as cenas e `libs/modelos.js` traz as peças. Toda peça encosta em outra: nada flutua solto. Sem 3D no aparelho, valem os desenhos em SVG e canvas. Som, música e vibração gerados no aparelho. A trilha é original (`libs/musica.js`), com um tema por jogo; toca só no telão ou, sem telão, no anfitrião, e cada pessoa pode ligar ou desligar no botão de nota musical.
 
 ## Pronto quando
 1. Os testes de `testes/` passam sem erro.

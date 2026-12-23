@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="madeira">#7e4a29</color>
+  <color name="vermelho">#cf3520</color>
+  <style name="Jogo" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/madeira</item>
+    <item name="android:statusBarColor">@color/madeira</item>
+    <item name="android:navigationBarColor">@color/madeira</item>
+  </style>
+</resources>

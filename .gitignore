@@ -3,3 +3,5 @@ testes/mock.html
 !icones/*.png
 node_modules/
 __pycache__/
+android/chave/
+*.idsig
