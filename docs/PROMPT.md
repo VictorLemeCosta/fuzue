@@ -31,20 +31,12 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 - A selfie aparece no piloto. Quem está atrás ganha uma ajuda leve de velocidade.
 - Termina quando todos chegam ou 25 s depois do primeiro.
 
-## Cozinha em Apuros (1 ou mais, cooperativo)
-- Todos na mesma cozinha da chácara, vista de cima em 3D simples, com cozinheiros fofinhos na cor de cada um. Turno de 3 minutos.
-- Alavanca à esquerda para andar e um botão só à direita, que mostra o que vai fazer: pegar, cortar, fritar, montar, entregar.
-- Tomate e alface são cortados na tábua (6 toques). A carne frita em 7 s e queima 10 s depois. O pão vai direto.
-- Pedidos: salada, lanche, lanche verde e lanche completo. Entregar vale 10 por ingrediente, mais até 10 pela rapidez; pedido perdido tira 10.
-- Com mais gente chegam mais pedidos; com 7 ou mais, a cozinha é maior. No fim, até 3 estrelas e o recorde da cozinha.
-- O 3D é feito em WebGL por `libs/mini3d.js`, sem biblioteca de fora.
-
 ## Visual
-Cores chapadas e fortes, uma por jogo: amarelo no saguão, vermelho na batata, azul-noite na nave, verde na corrida e azul-petróleo na cozinha. Títulos em Lilita One, textos em Nunito. Desenhos em SVG ou canvas feitos no código. Som e vibração gerados no aparelho.
+Cores chapadas e fortes, uma por jogo: amarelo no saguão, vermelho na batata, azul-noite na nave e verde na corrida. Títulos em Lilita One, textos em Nunito. Cenas em 3D simples no estilo Overcooked: bonecos cabeçudos com braços, praça de festa, galpão, brinquedos e câmera de cima. `libs/mini3d.js` desenha, `libs/bonecos.js` monta as cenas e `libs/modelos.js` traz as peças. Toda peça encosta em outra: nada flutua solto. Botões grossos, com borda branca e sombra dura. Sem 3D no aparelho, valem os desenhos em SVG e canvas. Som e vibração gerados no aparelho.
 
 ## Pronto quando
 1. Os testes de `testes/` passam sem erro.
-2. Dois celulares reais, um Android e um iPhone, terminam os quatro jogos por 4G.
+2. Dois celulares reais, um Android e um iPhone, terminam os três jogos por 4G.
 3. O site abre pelo GitHub Pages e o QR code leva direto para a sala.
 
 ## Primeira tarefa

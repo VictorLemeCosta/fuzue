@@ -11,4 +11,5 @@ Leia `docs/PROMPT.md` antes de mudar qualquer jogo: é a especificação.
 - Nome e foto vêm de outros celulares: sempre passe por `esc()` e `fotoOk()` antes de usar no HTML.
 - `pinta()` só recria a tela quando a chave de `monta()` muda. Não recrie botões no meio de um toque.
 - Funciona em tela de 360×640, com toque, sem depender do sensor de movimento.
-- Antes de entregar uma mudança, rode todos os scripts de `testes/`.
+- `libs/modelos.js` é gerado: mude `ferramentas/modelos_fuzue.py` e rode `python ferramentas/esculpir.py` (precisa de numpy).
+- Antes de entregar uma mudança, rode os três scripts de `testes/`.
