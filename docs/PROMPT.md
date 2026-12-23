@@ -4,6 +4,7 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 
 ## Salas
 - Tela inicial: nome (até 14 letras), selfie opcional, criar sala, entrar com código, usar como telão.
+- Cada pessoa escolhe o seu boneco (topete, pompons, bigodão, vovó, capivara, onça, tranças ou tucano) na tela inicial ou no saguão. Vale em todos os jogos e fica guardado no celular. Dois podem usar o mesmo: a cor da roupa e o nome distinguem. Quem não escolhe recebe um pela ordem de chegada.
 - Código de 4 letras e QR code. Ao criar a sala, o QR code abre em tela cheia e mostra quem já entrou; no saguão, o botão Mostrar QR code abre de novo e permite mandar o link. O link leva o código depois do `#`.
 - No Android, o link do convite baixa o aplicativo (`fuzue.apk`); depois de instalar, o botão da mesma página abre o aplicativo já na sala. No iPhone e no computador, o jogo abre no navegador.
 - O aplicativo (`android/`) mostra o jogo do site em tela cheia, para todos terem a mesma versão, e usa a cópia interna se o site não responder.
@@ -20,14 +21,19 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 - Quem está sem a bomba pode atrapalhar uma vez por rodada, por 4 s: virar a tela, fumaça ou tremer. Eliminados também podem.
 - Vidas no automático: 3 com até 3 pessoas, 2 com 4 a 6, 1 com 7 ou mais. Vence o último vivo.
 
-## Nave em Pane (2 ou mais, cooperativo)
-- Antes de começar, uma tela ilustrada explica o jogo e espera todos tocarem em Entendi. Depois vem um treino em que a nave não perde casco. O anfitrião pode desligar isso em Ajustes.
-- Cada celular começa com 2 controles de nomes engraçados (botão e chave liga/desliga), 3 nos níveis 2 e 3 (entra o nível de 1 a 4) e 4 do nível 4 em diante (3 se houver mais de 9 pessoas).
-- Até o nível 2, a ordem diz a quem pedir. Do 3 em diante, é preciso gritar para todos. Se o controle for da própria pessoa, a ordem avisa.
-- Cada um recebe uma ordem com tempo; em 85% dos casos o controle está no celular de outra pessoa, então é preciso gritar.
-- Ordem cumprida avança o nível; ordem perdida danifica o casco. A cada nível, controles novos e menos tempo. O ajuste Folgado, que é o padrão, começa em 28 s e não desce de 13 s; Normal vai de 21 a 9 s e Corrido de 15 a 6 s.
-- Asteroide, do nível 2 em diante: todos batem 12 vezes no botão, ou chacoalham, em 7 s.
-- Acaba quando o casco zera. Guarda o recorde da tripulação.
+## Panela de Pressão (2 ou mais)
+- A panela de feijão vai explodir. Cada celular mostra só um pedaço da solução, e ninguém mostra a tela:
+  - **Rolha na boca:** vê a receita, que são as figuras na ordem certa, e faz mímica sem falar.
+  - **Abafador:** vê uma figura em cada válvula, adivinha a mímica e diz onde apertar.
+  - **Venda:** vê as mesmas válvulas, todas iguais, e aperta onde mandarem.
+- Os papéis giram a cada panela. Com 2 pessoas, uma faz mímica e a outra vê as figuras e aperta. Com 4, duas dividem a mímica. Com 5, duas também dividem as válvulas.
+- Com 6 ou mais, equipes de 3 ou 4 correm cada uma com a sua panela. Vence quem fizer 5 primeiro, e todos da equipe ganham a vitória no saguão. Se a panela explodir, a equipe repete a mesma.
+- Com até 5, todos jogam juntos e têm 3 panelas: cada explosão gasta uma. Guarda o recorde de panelas salvas.
+- Dificuldade: treino com 4 válvulas e 2 figuras; panelas 1 e 2 com 6 válvulas; da 3 em diante, 9. A receita vai de 2 a 5 figuras. Da 4 em diante há trios parecidos (galinha, pato e passarinho); da 5 em diante as figuras trocam de lugar a cada acerto.
+- A pressão sobe com o tempo, e cada erro soma 12%. O ajuste Folgado, que é o padrão, dá 30 s por figura e não desce de 16 s; Normal vai de 22 a 11 s e Corrido de 15 a 8 s.
+- Antes de começar, uma tela explica o jogo e espera todos tocarem em Entendi. Depois vem um treino em que a pressão não sobe; em equipes, quem termina espera as outras. O anfitrião pode desligar o treino em Ajustes.
+- Se alguém cair, a panela recomeça com os papéis refeitos, sem castigo. Quem volta entra na próxima. Com uma pessoa só, o jogo espera.
+- O telão mostra a pressão e os papéis, nunca a receita.
 
 ## Corrida Maluca (1 ou mais)
 - Kart em 3 faixas, visão por trás, cerca de 1 minuto. Toque à esquerda ou à direita para mudar de faixa.
@@ -38,7 +44,7 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 - Termina quando todos chegam ou 25 s depois do primeiro.
 
 ## Visual
-Tudo se passa em um galpão de madeira: piso e paredes de tábua, fardos, caixotes de laranja, bandeirinhas e lampiões. Títulos em placas penduradas por corda, textos e botões em papel, com sombra dura. Botão vermelho é a ação principal, amarelo a segunda, papel o resto. No saguão, os três jogos são cartazes presos em um trilho (vermelho na batata, azul-noite na nave, verde na corrida): toca-se no cartaz para escolher e em Jogar para começar. O nome de cada pessoa acompanha o seu boneco. Títulos em Lilita One, textos em Nunito. Cenas em 3D simples no estilo Overcooked: bonecos cabeçudos com braços, brinquedos e câmera de cima. `libs/mini3d.js` desenha, `libs/bonecos.js` monta as cenas e `libs/modelos.js` traz as peças. Toda peça encosta em outra: nada flutua solto. Sem 3D no aparelho, valem os desenhos em SVG e canvas. Efeitos e vibração são gerados no aparelho. A trilha são gravações livres de Kevin MacLeod (pasta `musica/`, créditos no README e na tela inicial), tocadas por `libs/musica.js`, uma por jogo; toca só no telão ou, sem telão, no anfitrião, e cada pessoa pode ligar ou desligar no botão de nota musical.
+Tudo se passa em um galpão de madeira: piso e paredes de tábua, fardos, caixotes de laranja, bandeirinhas e lampiões. Títulos em placas penduradas por corda, textos e botões em papel, com sombra dura. Botão vermelho é a ação principal, amarelo a segunda, papel o resto. No saguão, os três jogos são cartazes presos em um trilho (vermelho na batata, azul-noite na panela, verde na corrida): toca-se no cartaz para escolher e em Jogar para começar. O nome de cada pessoa acompanha o seu boneco. Títulos em Lilita One, textos em Nunito. Cenas em 3D simples no estilo Overcooked: bonecos cabeçudos com braços, brinquedos e câmera de cima. `libs/mini3d.js` desenha, `libs/bonecos.js` monta as cenas e `libs/modelos.js` traz as peças. Toda peça encosta em outra: nada flutua solto. Sem 3D no aparelho, valem os desenhos em SVG e canvas. Efeitos e vibração são gerados no aparelho. A trilha são gravações livres de Kevin MacLeod (pasta `musica/`, créditos no README e na tela inicial), tocadas por `libs/musica.js`, uma por jogo; toca só no telão ou, sem telão, no anfitrião, e cada pessoa pode ligar ou desligar no botão de nota musical.
 
 ## Pronto quando
 1. Os testes de `testes/` passam sem erro.

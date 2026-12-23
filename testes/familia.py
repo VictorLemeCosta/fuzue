@@ -1,10 +1,15 @@
-"""python testes/familia.py [bomba|nave|corrida]: sem nome, joga os tres em seguida; com nome, so aquele (da para rodar os tres ao mesmo tempo)"""
+"""python testes/familia.py [bomba|panela|corrida|equipes]: sem nome, roda os quatro, dois de cada vez; com nome, so aquele. panela = 5 celulares juntos; equipes = 7 celulares em duas panelas"""
 import re,sys,time,random,http.server,threading,functools
-JOGOS=sys.argv[1:] or ["bomba","nave","corrida"]
+JOGOS=sys.argv[1:]
+if len(JOGOS)!=1:
+  import subprocess
+  from concurrent.futures import ThreadPoolExecutor
+  r=list(ThreadPoolExecutor(2).map(lambda j:subprocess.run([sys.executable,__file__,j]).returncode,JOGOS or ["equipes","panela","bomba","corrida"]));sys.exit(max(r))
 from playwright.sync_api import sync_playwright
-h=functools.partial(http.server.SimpleHTTPRequestHandler,directory=__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))));h.log_message=lambda *a:None
+h=functools.partial(http.server.SimpleHTTPRequestHandler,directory=__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))));http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),h);threading.Thread(target=srv.serve_forever,daemon=True).start()
-N=4;errs=[]
+from robo import passo,le,aperta
+N={'equipes':7,'panela':5}.get(JOGOS[0],4);errs=[]
 with sync_playwright() as p:
   b=p.chromium.launch(args=['--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'])
   # BroadcastChannel exige o mesmo contexto; cada aba recebe identidade própria
@@ -15,12 +20,12 @@ with sync_playwright() as p:
     g=c.new_page();g.on('pageerror',lambda e:errs.append(str(e)));g.on('console',lambda m:m.type=='error' and 'ERR_FAILED' not in m.text and errs.append(m.text))
     g.add_init_script("(()=>{const m={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=v}})})()")
     g.goto('http://127.0.0.1:%d/testes/mock.html'%srv.server_port);P.append(g)
-  nm=['Victor','Maria','Zé','Tia Lúcia'];H=P[0]
+  nm=['Victor','Maria','Zé','Tia Lúcia','Bia','Vô Chico','Duda'];H=P[0]
   H.screenshot(path='s_casa.png');H.fill('#nome',nm[0]);H.click('#cria');H.click('#mnao');cod=H.evaluate("location.hash.slice(1)")
   for i in range(1,N):P[i].fill('#nome',nm[i]);P[i].fill('#cod',cod);P[i].click('#ent')
   TV=P[N];TV.fill('#cod',cod);TV.click('#tv');time.sleep(1.5);H.screenshot(path='s_lobby.png',full_page=True)
   print('lobby',[g.locator('.pl>div').count() for g in P])
-  JO=P[:N]
+  T=[];JO=P[:N]
   def js(g,x,a=None): return g.evaluate(x,a)
   if 'bomba' in JOGOS:
     # ---- bomba
@@ -47,25 +52,44 @@ with sync_playwright() as p:
     print('bomba',round(time.time()-t),'s passes',passes,shots);
     if not H.locator('#dnovo').count():print('BOMBA NAO TERMINOU')
     TV.screenshot(path='s_bfim.png')
-  if 'nave' in JOGOS:
-    # ---- nave
-    H.locator('#outro').count() and H.click('#outro');time.sleep(.5);H.click('[data-j=nave]');H.click('#jogar');[g.click('#entendi') for g in JO];t=time.time();sh=0;lv='';
-    while time.time()-t<90:
-      ords=[js(g,"document.querySelector('#otx')?.textContent||''") for g in JO]
-      ast=js(H,"getComputedStyle(document.querySelector('#ast')||document.body).display=='flex'&&!!document.querySelector('#ast')")
-      if ast:
-        if sh<2:sh=2;P[1].screenshot(path='s_ast.png')
-        for g in JO:js(g,"for(let i=0;i<4;i++)document.querySelector('#asb')?.dispatchEvent(new PointerEvent('pointerdown'))")
-      elif any(ords):
-        if sh==0:sh=1;P[2].screenshot(path='s_nave.png')
-        for o in ords:
-          for g in JO:js(g,"""o=>{for(const c of document.querySelectorAll('.ctl')){const n=c.querySelector('h3').textContent;if(!o.includes(n))continue;const v=o.match(/no (\\d)!$/);if(v&&c.querySelector('.nv'))c.querySelector(`[data-n="${v[1]}"]`).click();else c.querySelector('button').click()}}""",o)
-      lv=js(H,"document.querySelector('.topo .t')?.textContent+' '+(document.querySelector('#pg')?.textContent||'')")
-      time.sleep(.35)
-    print('nave',lv,'casco',js(H,"document.querySelector('#hp')?.style.width"))
-    t=time.time()
-    while time.time()-t<200 and not H.locator('#dnovo').count():time.sleep(1)
-    print('nave parada morreu em',round(time.time()-t),'s');H.screenshot(path='s_nfim.png')
+  def comeca(j,aj=None):
+    H.locator('#outro').count() and H.click('#outro');time.sleep(.5);H.click('[data-j=%s]'%j)
+    if aj:H.click('#aj');H.click(aj);H.click('#mnao')
+    H.click('#jogar')
+  if 'panela' in JOGOS:
+    # ---- panela com uma equipe: acerta ate a panela 3, depois erra de proposito ate acabar
+    comeca('panela','[data-v=dificil]');[g.wait_for_selector('#entendi') for g in JO];H.screenshot(path='s_p_ajuda.png');[g.click('#entendi') for g in JO];t=time.time();vis=set()
+    while time.time()-t<150:
+      T=passo(JO,'Panela 3' not in vis);tt=next((x['t'] for x in T if x.get('t')),'')
+      if any(x['larga']>0 for x in T if 'larga' in x):errs.append('PANELA: tela mais larga que o celular')
+      if tt and tt not in vis:
+        vis.add(tt)
+        for g,x in zip(JO,T):x.get('p') and tt in('Treino','Panela 2') and g.screenshot(path='s_p_%s_%s.png'%(tt[-1],x['p']))
+        TV.screenshot(path='s_p_tv.png')
+      if any(x.get('f')=='BUM!' for x in T) and 'bum' not in vis:vis.add('bum');time.sleep(.5);H.screenshot(path='s_p_bum.png')
+      if H.locator('#dnovo').count():break
+      time.sleep(.2)
+    print('panela',round(time.time()-t),'s',sorted(vis),'|',js(H,"document.querySelector('.papel h2')?.textContent"));H.screenshot(path='s_p_fim.png')
+    if not H.locator('#dnovo').count():errs.append('PANELA: nao terminou')
+    if js(H,"document.querySelector('.papel h2')?.textContent")!='Vocês salvaram 2 panelas':errs.append('PANELA: contagem errada')
+    H.click('#dnovo');time.sleep(1);js(H,"document.querySelector('.papel h1')?.textContent").startswith('Você') or errs.append('PANELA: jogar de novo')
+    H.click('#sair');H.click('#msim')
+  if 'equipes' in JOGOS:
+    # ---- panela com 7: duas equipes, a primeira que o robo achar joga e vence
+    comeca('panela');[g.wait_for_selector('#entendi') for g in JO];JO[1].screenshot(path='s_e_ajuda.png');e0=[js(g,'window.__env') for g in P];[g.click('#entendi') for g in JO];t=time.time();A=B=None
+    while time.time()-t<150 and not H.locator('#dnovo').count():
+      if not A:
+        time.sleep(1);n=js(JO[0],"[...document.querySelectorAll('.papel .nm')].map(x=>x.textContent)")
+        if len(n) in(3,4):A=[g for g,x in zip(JO,nm) if x in n];B=[g for g in JO if g not in A];print('equipes',n)
+        continue
+      T=passo(A)
+      if len(str(T)) and not any('Panela 3' in x.get('t','') for x in le(B)):passo(B)
+      elif 'tv' not in globals():tv=1;TV.screenshot(path='s_e_tv.png');A[0].screenshot(path='s_e_a.png')
+      time.sleep(.15)
+    d=time.time()-t;e1=[js(g,'window.__env') for g in P];print('equipes',round(d),'s env/s',[round((a-z)/d,1) for a,z in zip(e1,e0)],'max bytes',js(H,'window.__max'),js(H,"document.querySelector('.pend')?.textContent"))
+    if not H.locator('#dnovo').count():errs.append('EQUIPES: nao terminou')
+    time.sleep(.5);H.screenshot(path='s_e_fim.png');H.click('#outro');time.sleep(.6);v=js(H,"[...document.querySelectorAll('.pl i')].length")
+    if v!=len(A):errs.append('EQUIPES: vitorias %s para equipe de %s'%(v,len(A)))
   if 'corrida' in JOGOS:
     # ---- corrida
     H.locator('#outro').count() and H.click('#outro');time.sleep(.5);e0=[js(g,'window.__env') for g in P];H.click('[data-j=corrida]');H.click('#jogar');t=time.time();time.sleep(3.3);P[1].screenshot(path='s_c0.png');k=0
@@ -77,4 +101,4 @@ with sync_playwright() as p:
     if not re.search(r'\d,\d s',js(H,"document.body.innerText")):errs.append('CORRIDA: ninguem chegou ao fim')
     d=time.time()-t;e1=[js(g,'window.__env') for g in P]
     print('corrida',round(d),'s env/s',[round((a-z)/d,1) for a,z in zip(e1,e0)],'max bytes',[js(g,'window.__max') for g in P]);H.screenshot(path='s_cfim.png')
-  P[1].evaluate("document.querySelector('#sair').click()");print('ERROS',set(errs))
+  P[1].evaluate("document.querySelector('#sair').click()");print('ERROS',set(errs));sys.exit(1 if errs else 0)

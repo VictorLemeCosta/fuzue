@@ -10,17 +10,29 @@ window.Bonecos = (() => {
   /* mancha de sombra: só quando a sombra projetada está desligada */
   const sombra = (g, x, z, s, y = .012) => { if (!g.temSombra()) g.f('cil', '#1a1420', x, y, z, s, .004, s, .28); };
 
-  const cabeca = (g, i, o) => { const c = 'cab' + i % 8; g.m(c).m(c + (o.susto || o.pure || o.triste ? '_s' : o.up || o.feliz || o.coroa ? '_f' : '_n')); if (o.coroa) g.guarda().vai(0, .36, -.02).rx(-.1).esc(.95).m('coroa').volta(); if (o.pure) g.guarda().vai(0, .07, 0).m('pure').volta(); };
-  /* o = {up mãos para cima, feliz, susto, triste, pure, coroa, deitado, tomba, y altura, an fase do movimento} */
+  const cabeca = (g, i, o) => { const c = 'cab' + i % 8; g.m(c).m(c + (o.susto || o.pure || o.triste ? '_s' : o.up || o.feliz || o.coroa ? '_f' : '_n')); if (o.coroa) g.guarda().vai(0, .36, -.02).rx(-.1).esc(.95).m('coroa').volta(); if (o.pure) g.guarda().vai(0, .07, 0).m('pure').volta(); if (o.feijao) g.guarda().vai(0, .27, .04).rx(.1).esc(.72, 1.5, .72).m('feijao').volta(); if (o.ac && o.ac !== 'dois') acessorio(g, i % 8, o.ac); };
+  /* cada cabeça tem um formato: [boca y, z, inclinação], [venda y, largura, frente], [ouvido x, y, altura do arco] */
+  const AJUSTE = [[[-.19, .325], [0, 1, 1], [.40, -.03, .60]], [[-.19, .325], [.01, 1, 1], [.40, -.03, .56]], [[-.23, .33], [0, 1, 1], [.40, -.05, .62]], [[-.19, .325], [-.01, 1, 1.09], [.40, -.03, .52]], [[-.15, .44], [.125, .98, .93], [.35, -.02, .62]], [[-.19, .36], [.01, 1.06, 1.02], [.41, -.04, .50]], [[-.19, .325], [0, 1, 1], [.41, -.02, .55]], [[-.20, .70, .5], [.045, .96, .93], [.36, -.03, .60]]];
+  function acessorio(g, c, k) {
+    const [r, v, a] = AJUSTE[c];
+    if (k === 'rolha') g.guarda().vai(0, r[0], r[1]).rx(r[2] || 0).esc(1.7).m('rolha').volta();
+    else if (k === 'venda') g.guarda().vai(0, v[0], 0).esc(v[1], 1.12, v[2]).m('venda').volta();
+    else { for (const s of [-1, 1]) g.guarda().vai(s * a[0], a[1], 0).m('abafa', '#ffffff', s).volta(); g.guarda().vai(0, a[1] + .06, 0).esc(a[0] + .075, a[2] * .92, 1).m('arco').volta(); }
+  }
+  /* o = {up mãos para cima, feliz, susto, triste, pure, coroa, ac: rolha | abafador | venda, mexe braços da mímica, deitado, tomba, y altura, an fase do movimento} */
   function gente(g, cor, i, x, z, dir = 0, o = {}) {
     const w = o.an || 0, k = 1 + (w ? Math.sin(w) * .05 : 0);
     sombra(g, x, z, .8 / (1 + (o.y || 0) * .5), (o.chao || 0) + .012);
     g.guarda().vai(x, o.y || 0, z).ry(dir); if (o.deitado) g.vai(0, .25, .3).rx(-1.4); if (o.tomba) g.rz(o.tomba); g.esc(2 - k, k, 2 - k);
     g.m(ROUPA[i % 8], cor);
     g.guarda().vai(0, .86, 0).rx(o.triste ? .06 : -.16).rz(w ? Math.sin(w * .5) * .07 : 0); cabeca(g, i, o); g.volta();
+    if (o.mexe) { mimica(g, i, o.mexe); return g.volta(); }
     for (const s of [-1, 1]) { const b = w ? Math.sin(w + s) * .16 : 0, sus = o.susto && !o.pure; g.guarda().vai(s * .275, .415, .02); if (sus) g.rz(b * .3); else if (o.up) g.rz(s * -.08 + b); else g.rx(b); g.m(sus ? 'bracoS' : o.up ? 'bracoU' : 'bracoN', PELE[i % 8], s).volta(); }
     g.volta();
   }
+
+  /* braços de quem faz mímica: um sobe enquanto o outro balança */
+  function mimica(g, i, t) { for (const s of [-1, 1]) { const f = Math.sin(t / 900 + s * 1.57) > 0; g.guarda().vai(s * .275, .415, .02).rz(Math.sin(t / 130 + s) * (f ? .28 : .1)).rx(f ? 0 : Math.sin(t / 150) * .5).m(f ? 'bracoU' : 'bracoB', PELE[i % 8], s).volta(); } }
 
   function batata(g, x, y, z, s, ry = 0, t = 0, soco = 1) {
     g.guarda().vai(x, y, z).ry(ry).esc(s).m('batata');
@@ -31,8 +43,16 @@ window.Bonecos = (() => {
   }
 
   const chama = (g, k, t) => { for (const [c, a, b, h] of [['#ff6a1f', .30, .30, .62], ['#ffa62e', .22, .24, .48], ['#fff0a0', .13, .16, .30]]) { const v = k * (1 + Math.sin(t / 45 + a * 9) * .16); g.f('cone', c, 0, h * v / 2, 0, a, h * v, b, 1, 1); } };
-  function nave(g, x, y, z, s, rz = 0, ry = 0, t = 0, fogo = 1) {
-    g.guarda().vai(x, y, z).rz(rz).ry(ry).esc(s).m('foguete'); if (fogo) g.guarda().vai(0, .06, 0).rx(PI).esc(1.25).guarda(), chama(g, fogo, t), g.volta().volta(); g.volta();
+  /* panela de pressão no fogareiro. o = {t, u pressão de 0 a 1, cara '_n' '_f' '_s', aberta, fogo, fogao, tomba} */
+  function panela(g, cor, x, y, z, s = 1, o = {}) {
+    const t = o.t || 0, u = o.u || 0, fg = o.fogao !== 0, tr = u * u;
+    if (fg) { sombra(g, x, z, 1.5 * s, y + .012); g.guarda().vai(x, y, z).esc(s).m('fogao'); if (o.fogo !== 0) for (const [a, b, k] of [[-.17, .12, .62], [.02, .2, .8], [.19, .1, .66], [0, -.12, .7]]) g.guarda().vai(a, .09, b), chama(g, k * (.42 + u * .2), t + a * 900), g.volta(); g.volta(); }
+    g.guarda().vai(x + Math.sin(t / 23) * .022 * tr, y + (fg ? .365 * s : 0) + Math.abs(Math.sin(t / 47)) * .03 * tr, z).ry(o.ry || 0).rz((o.tomba || 0) + Math.sin(t / 31) * .035 * tr).esc(s * (1 + .05 * u + Math.sin(t / 90) * .014 * u), s * (1 - .02 * u), s * (1 + .05 * u));
+    g.m('panela', cor).m('panela' + (o.cara || (u > .6 ? '_s' : '_n')));
+    if (!o.aberta) { g.guarda().vai(0, .535 + (u > .5 ? Math.abs(Math.sin(t / 38)) * .035 * u : 0), 0).rz(Math.sin(t / 43) * .05 * tr).m('tampa').guarda().vai(0, .182 + Math.abs(Math.sin(t / 55)) * .03 * u, 0).ry(t / 160 * (u > .2 ? 1 : 0)).m('pino').volta().volta(); }
+    else g.f('cil', '#4f2013', 0, .515, 0, .93, .03, .93);
+    g.volta();
+    if (u > .25 && !o.aberta) fumaca(g, x + .02 * s, y + (fg ? 1.25 : .9) * s, z, t * (1 + u), '#fff6e8', 3 + Math.round(u * 4), (.3 + u * .55) * s);
   }
 
   /* kart: a frente aponta para +z; o = {y, turbo, giro das rodas, vira} */
@@ -47,14 +67,12 @@ window.Bonecos = (() => {
   }
 
   const peca = (nome, d) => (g, x, z, s = 1, ry = 0, y = 0) => { if (d) sombra(g, x, z, d * s, y + .012); g.guarda().vai(x, y, z).ry(ry).esc(s).m(nome).volta(); };
-  const arvore = peca('arvore', 1.5), arbusto = peca('arbusto', .9), barraca = peca('barraca', 0), caixote = peca('caixote', .9);
+  const arvore = peca('arvore', 1.5), arbusto = peca('arbusto', .9), barraca = peca('barraca', 0), caixote = peca('caixote', .9), feijao = peca('feijao', 0), tampa = peca('tampa', .9);
   const feno = (g, x, z, y = 0, ry = 0) => { sombra(g, x, z, 1.15, y + .01); g.guarda().vai(x, y, z).ry(ry).m('feno').volta(); };
   const lama = (g, x, z, y = 0) => g.guarda().vai(x, y, z).m('lama', '#ffffff', 1, 1, 1, 1, 2.2).volta();
   function galinha(g, x, z, t, y = 0) { const p = Math.abs(Math.sin(t / 110)); sombra(g, x, z, .7, y + .01); g.guarda().vai(x, y + p * .16, z).ry(Math.sin(t / 500) * .9).rz(Math.sin(t / 110) * .1).esc(1 - p * .04, 1 + p * .06, 1).m('galinha').volta(); }
   function caixa(g, x, z, t, y = 0) { sombra(g, x, z, .75, y + .01); g.guarda().vai(x, y + .56 + Math.sin(t / 220 + x) * .06, z).ry(Math.sin(t / 420 + x) * .4).rz(Math.sin(t / 500 + x) * .06).m('surpresa').volta(); }
   const turbo = (g, x, z, t, y = 0) => { g.f('caixa', '#24466b', x, y + .03, z, 1.12, .07, 1.2).f('caixa', '#2f8fe0', x, y + .05, z, .98, .06, 1.06); for (let k = 0; k < 3; k++) { const q = ((t / 420 + k / 3) % 1); for (const s of [-1, 1]) g.guarda().vai(x + s * .17, y + .09, z + .4 - q * .8).ry(s * -.75).f('caixa', '#ffe14d', 0, 0, 0, .46, .04, .14, 1, .8).volta(); } };
-  function asteroide(g, x, y, z, s, t = 0) { g.guarda().vai(x, y, z).rz(t / 2600).ry(t / 1900 + x).esc(s).m('asteroide').volta(); }
-  const planeta = (g, x, y, z, s) => { g.guarda().vai(x, y, z).rz(.35).esc(s).f('esf', '#f0803c', 0, 0, 0, 1, 1, 1); for (const [k, r, h] of [[.18, .945, .10], [-.12, .975, .12], [-.32, .78, .07]]) g.f('esf', '#ffb870', 0, k, 0, r * 1.02, h, r * 1.02); g.f('cil', '#ffe2a0', 0, 0, 0, 1.8, .03, 1.8).f('cil', '#d99a5a', 0, 0, 0, 1.45, .036, 1.45).volta(); };
   const mesa = (g, x, z, d, y = 0) => g.guarda().vai(x, y, z).esc(d).m('mesa').volta();
   const degrau = (g, x, z, h, c) => g.guarda().vai(x, 0, z).esc(1, h / .5, 1).m('degrau', c).volta();
   /* varal de bandeirinhas entre dois pontos */
@@ -72,10 +90,10 @@ window.Bonecos = (() => {
   /* rolinhos de fumaça de massinha: crescem, sobem e somem encolhendo */
   const fumaca = (g, x, y, z, t, cor = '#6a625f', n = 6, k = 1) => { for (let i = 0; i < n; i++) { const q = (t / 1500 + i / n) % 1, r = (.16 + q * .46) * k * Math.min(1, (1 - q) * 3.2, q * 9); g.f('esf', cor, x + (Math.sin(i * 4 + t / 700) * .12 + q * .22) * k, y + q * 1.25 * k, z, r, r, r, 1, .12, .3); } };
   /* explosão: p vai de 0 a 1 */
-  function explosao(g, x, y, z, p, s = 1) {
+  function explosao(g, x, y, z, p, s = 1, cores = ['#ff7a1f', '#ffc928', '#f04a2a', '#fff0b0', '#ff9d2e'], cacos = ['#ffe9a0', '#c98a40']) {
     const q = acaso(12);
-    for (let i = 0; i < 26; i++) { const a = q() * 6.28, b = q() * 2 - .5, at = q() * .14, u = Math.max(0, Math.min(1, (p - at) / (.62 + q() * .2))), d = (1 - (1 - u) ** 3) * (.55 + q() * .75) * s, r = (.55 + q() * .55) * s * Math.min(1, u * 7) * Math.sqrt(1 - u); if (r > .02) g.f('esf', ['#ff7a1f', '#ffc928', '#f04a2a', '#fff0b0', '#ff9d2e'][i % 5], x + Math.cos(a) * d, y + b * d * .7 + u * .55, z + Math.sin(a) * d * .55, r, r, r, 1, .38, .3); }
-    for (let i = 0; i < 18; i++) { const a = q() * 6.28, v = 1.6 + q() * 2.4, h = 2.4 + q() * 3, T = p * 2; g.guarda().vai(x + Math.cos(a) * v * T * s, Math.max(.06, y + h * T - 4.6 * T * T), z + Math.sin(a) * v * T * .5 * s).rx(p * 20 + i).f('caixa', i & 1 ? '#c98a40' : '#ffe9a0', 0, 0, 0, .2, .14, .16).volta(); }
+    for (let i = 0; i < 26; i++) { const a = q() * 6.28, b = q() * 2 - .5, at = q() * .14, u = Math.max(0, Math.min(1, (p - at) / (.62 + q() * .2))), d = (1 - (1 - u) ** 3) * (.55 + q() * .75) * s, r = (.55 + q() * .55) * s * Math.min(1, u * 7) * Math.sqrt(1 - u); if (r > .02) g.f('esf', cores[i % 5], x + Math.cos(a) * d, y + b * d * .7 + u * .55, z + Math.sin(a) * d * .55, r, r, r, 1, .38, .3); }
+    for (let i = 0; i < 18; i++) { const a = q() * 6.28, v = 1.6 + q() * 2.4, h = 2.4 + q() * 3, T = p * 2; g.guarda().vai(x + Math.cos(a) * v * T * s, Math.max(.06, y + h * T - 4.6 * T * T), z + Math.sin(a) * v * T * .5 * s).rx(p * 20 + i).f('caixa', cacos[i & 1], 0, 0, 0, .2, .14, .16).volta(); }
   }
   /* festa na chácara em volta de uma praça larg×prof: barracas, árvores, varal, caixotes */
   function festa(g, L, P, t, o = {}) {
@@ -92,5 +110,5 @@ window.Bonecos = (() => {
     const z = -2.5 - (o.fundo || 0), y = o.y || 3.2; parede(g, L, z); luzes(g, L / 2 - 4, L / 2 + 4, y, z + 1, t);
     feno(g, -.6, z + 1.1, 0, .3); feno(g, -.3, z + 1, .65, -.2); caixote(g, L + .4, z + 1.3, 1.15, -.3); feno(g, L + 1.7, z + 1.1, 0, -.4); feno(g, -1.3, P * .7, 0, 1.2); caixote(g, L + 1.25, P * .75, 1.1, .4);
   }
-  return { gente, batata, nave, kart, arvore, arbusto, barraca, caixote, feno, lama, galinha, caixa, turbo, chegada, asteroide, planeta, mesa, degrau, varal, mastro, cerca, confete, fumaca, explosao, festa, galpao, luzes, sombra, acaso, chama };
+  return { gente, batata, panela, kart, arvore, arbusto, barraca, caixote, feijao, tampa, feno, lama, galinha, caixa, turbo, chegada, mesa, degrau, varal, mastro, cerca, confete, fumaca, explosao, festa, galpao, luzes, sombra, acaso, chama };
 })();

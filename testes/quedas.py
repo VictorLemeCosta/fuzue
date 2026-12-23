@@ -1,6 +1,8 @@
 import re,time,http.server,threading,functools
 from playwright.sync_api import sync_playwright
+from robo import passo,le
 h=functools.partial(http.server.SimpleHTTPRequestHandler,directory=__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),h);threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
   b=p.chromium.launch();c=b.new_context(viewport={'width':360,'height':640},has_touch=True);c.route(re.compile('fonts\\.'),lambda r:r.abort());errs=[]
@@ -11,19 +13,27 @@ with sync_playwright() as p:
     g.goto('http://127.0.0.1:8124/testes/mock.html');P.append(g)
   H=P[0];H.fill('#nome','Victor');H.click('#cria');H.click('#mnao');cod=H.evaluate("location.hash.slice(1)")
   for i,n in((1,'Maria'),(2,'Zé')):P[i].fill('#nome',n);P[i].fill('#cod',cod);P[i].click('#ent')
-  time.sleep(1);H.click('[data-j=nave]');H.click('#jogar');[g.click('#entendi') for g in P];[g.wait_for_selector('#otx',timeout=15000) for g in P];time.sleep(.4);P[1].screenshot(path='n1.png')
-  t=time.time();ok=False
-  while time.time()-t<110:
-    if P[1].evaluate("(document.querySelector('#ast')?.style.display)")=='flex':ok=True;break
-    k=globals().get('k',0)+1;o=P[k%3].evaluate("document.querySelector('#otx')?.textContent||'~'")
-    for q in P:q.evaluate("""o=>{for(const c of document.querySelectorAll('.ctl')){const n=c.querySelector('h3').textContent;if(!o.includes(n))continue;const v=o.match(/no (\\d)!$/);if(v&&c.querySelector('.nv'))c.querySelector(`[data-n="${v[1]}"]`).click();else c.querySelector('button').click()}}""",o)
-    time.sleep(.5)
-  print('asteroide',ok);P[1].screenshot(path='n2.png')
-  [g.wait_for_selector('#asb',state='visible',timeout=3000) for g in P] if ok else print('SEM ASTEROIDE')
-  for g in P:g.evaluate("for(let i=0;i<12;i++)document.querySelector('#asb').dispatchEvent(new PointerEvent('pointerdown'))")
-  time.sleep(1.2);print('ast fechou',P[1].evaluate("getComputedStyle(document.querySelector('#ast')).display"),P[1].evaluate("document.querySelector('#aviso').textContent"))
-  # jogador recarrega no meio e volta
-  P[1].reload();P[1].click('#vol');time.sleep(1.5);print('voltou jogador',P[1].locator('.ctl').count())
+  # panela em tela pequena: nada pode passar da borda nem precisar rolar
+  time.sleep(1);P[1].click('#bo');P[1].click('[data-bo="5"]');time.sleep(.4);P[1].screenshot(path='n7.png');P[1].click('#mnao');H.click('#bo');H.click('[data-bo="4"]');H.click('#mnao');time.sleep(.9)
+  bo=[g.evaluate("JSON.parse(localStorage.getItem('fuzue-eu')).bo") for g in P];sa=H.evaluate("Object.values(JSON.parse(sessionStorage.x)).map(x=>{try{return JSON.parse(x).ps?.map(p=>[p.nome,p.bo])}catch{}}).find(x=>x)");print('bonecos',bo,sa)
+  sorted(sa,key=str)==sorted([['Victor',4],['Maria',5],['Zé',None]],key=str) or errs.append('boneco nao chegou ao anfitriao')
+  H.screenshot(path='n0.png');H.click('[data-j=panela]');H.click('#jogar');[g.wait_for_selector('#entendi') for g in P];P[1].screenshot(path='n1.png')
+  if P[1].evaluate("document.documentElement.scrollHeight-innerHeight")>0:errs.append('AJUDA rola')
+  [g.click('#entendi') for g in P];t=time.time();vis=set()
+  while time.time()-t<100 and not {'Panela 4rolha','Panela 4abafador','Panela 4venda'}<=vis:
+    T=passo(P)
+    for g,x in zip(P,T):
+      if x.get('sobra',0)>0 or x.get('larga',0)>0:errs.append('nao cabe: %s %s %s'%(x['t'],x['p'],x['sobra']))
+      if x.get('t') and x['t'] not in vis or x.get('t') in('Panela 3','Panela 4') and x['t']+x['p'] not in vis:vis|={x['t'],x['t']+x['p']};g.screenshot(path='n2_%s_%s.png'%(x['t'][-1],x['p']))
+    time.sleep(.2)
+  print('telas',sorted(vis))
+  # jogador recarrega no meio e volta na mesma panela
+  P[1].reload();P[1].click('#vol');time.sleep(1.5);x=le(P)[1];print('voltou jogador',x.get('t') or x);x.get('p') or x.get('f','').startswith('Você') or errs.append('nao voltou: %s'%x)
+  # um cai: os dois que sobram jogam sem ele; ele volta e entra na proxima
+  P[2].evaluate("document.querySelector('#sair').click()");P[2].click('#msim');time.sleep(8);T=le(P[:2]);print('com dois',[x.get('p') for x in T]);{x.get('p') for x in T}=={'rolha','dois'} or errs.append('nao virou dupla: %s'%T)
+  P[1].evaluate("document.querySelector('#sair').click()");P[1].click('#msim');time.sleep(1.5);x=H.evaluate("document.querySelector('h1').textContent");print('sozinho:',x);x=='Esperando alguém voltar' or errs.append('sozinho: '+x)
+  for i in(1,2):P[i].fill('#cod',cod);P[i].click('#ent')
+  time.sleep(8);print('voltaram',[x.get('p') or x.get('f') for x in le(P)])
   H.click('#sair');time.sleep(.2);H.click('#msim');time.sleep(.6)
   H.click('[data-j=bomba]');H.click('#jogar');[g.wait_for_selector('#des,[data-s]',timeout=15000) for g in P];time.sleep(.3)
   dono=[g for g in P if g.locator('#des').count()][0];o=[g for g in P if g is not dono]
@@ -33,5 +43,6 @@ with sync_playwright() as p:
   else:
     dono.close();time.sleep(15);print('após queda do dono:',[g.evaluate("document.querySelector('.topo .t')?.textContent+' | '+(document.querySelector('h2')?.textContent||'')") for g in o])
   H.reload();H.click('#vol');time.sleep(4);v=[g for g in P if g is not H and not g.is_closed()]
-  print('anfitrião recarregou; jogadores veem',[g.locator('.pl>div').count() for g in v],'anfitrião',H.locator('.pl>div').count());print('ERROS',errs)
+  print('anfitrião recarregou; jogadores veem',[g.locator('.pl>div').count() for g in v],'anfitrião',H.locator('.pl>div').count());print('ERROS',set(errs))
   H.set_viewport_size({'width':360,'height':640});H.screenshot(path='n6.png')
+  __import__('sys').exit(1 if errs else 0)

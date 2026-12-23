@@ -2,7 +2,7 @@
 const CREDITOS = { autor: 'Kevin MacLeod', site: 'incompetech.com', licenca: 'Creative Commons Atribuição 4.0', faixas: ['Monkeys Spinning Monkeys', 'Sneaky Snitch', 'Hyperfun', 'Pixel Peeker Polka - faster'] };
 const Musica = (() => {
   const pasta = new URL('../musica/', document.currentScript.src).href;
-  const FAIXA = { festa: 'saguao', bomba: 'bomba', nave: 'nave', corrida: 'corrida' };
+  const FAIXA = { festa: 'saguao', bomba: 'bomba', panela: 'panela', corrida: 'corrida' };
   return function (ac, alvo = -25) {
     const geral = ac.createGain(); geral.connect(ac.destination);
     const pronta = {}, tentou = {}; let nome = '', toca = null, vel = 1;

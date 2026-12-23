@@ -1,6 +1,6 @@
 # Fuzuê
 
-Três jogos para a família jogar junto, cada um no seu celular: **Batata-Bomba**, **Nave em Pane** e **Corrida Maluca**.
+Três jogos para a família jogar junto, cada um no seu celular: **Batata-Bomba**, **Panela de Pressão** e **Corrida Maluca**.
 
 Uma pessoa cria a sala; as outras entram pelo QR code ou pelo código de 4 letras. No Android o convite baixa o aplicativo; no iPhone e no computador o jogo abre no navegador. O site não tem etapa de build: é o `index.html` mais a pasta `libs`.
 
@@ -20,8 +20,8 @@ GitHub: Settings > Pages > Deploy from a branch > `main` / `(root)`. No plano gr
 ```
 pip install playwright && playwright install chromium
 python testes/preparar.py
-python testes/familia.py   # 4 celulares simulados jogam os três jogos (ou só um: familia.py nave)
-python testes/quedas.py    # asteroide, sabotagem, quedas e recargas
+python testes/familia.py   # celulares simulados jogam tudo (ou só um: bomba, panela, equipes, corrida)
+python testes/quedas.py    # tela pequena, escolha de boneco, sabotagem, quedas e recargas
 ```
 
 ## Músicas
@@ -30,7 +30,7 @@ De Kevin MacLeod ([incompetech.com](https://incompetech.com)), sob a licença [C
 
 - "Monkeys Spinning Monkeys": saguão (`musica/saguao.mp3`)
 - "Sneaky Snitch": Batata-Bomba (`musica/bomba.mp3`)
-- "Hyperfun": Nave em Pane (`musica/nave.mp3`)
+- "Hyperfun": Panela de Pressão (`musica/panela.mp3`)
 - "Pixel Peeker Polka - faster": Corrida Maluca (`musica/corrida.mp3`)
 
 A licença exige manter este crédito e o da tela inicial.
