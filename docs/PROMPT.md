@@ -4,7 +4,8 @@ Crie e evolua o **Fuzuê**, um app web de jogos para a família jogar junto numa
 
 ## Salas
 - Tela inicial: nome (até 14 letras), selfie opcional, criar sala, entrar com código, usar como telão.
-- Código de 4 letras, QR code e botão Convidar. O link leva o código depois do `#`.
+- Código de 4 letras e QR code. Ao criar a sala, o QR code abre em tela cheia e mostra quem já entrou; no saguão, o botão Mostrar QR code abre de novo e permite mandar o link. O link leva o código depois do `#`.
+- O jogo abre direto no navegador e também pode ser instalado (`app.webmanifest` e `icones/`).
 - Até 16 celulares. Quem cria é o anfitrião: escolhe o jogo, encerra e recomeça.
 - O telão só assiste. Quem recarrega a página volta para a mesma sala, inclusive o anfitrião.
 - Celular sem sinal por 12 s fica apagado na lista e o jogo segue sem ele.

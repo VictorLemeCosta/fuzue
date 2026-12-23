@@ -9,7 +9,7 @@ with sync_playwright() as p:
     g=c.new_page();g.on('pageerror',lambda e:errs.append(str(e)))
     g.add_init_script("(()=>{const m=JSON.parse(sessionStorage.x||'{}');Object.defineProperty(window,'localStorage',{value:{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=v;sessionStorage.x=JSON.stringify(m)}}})})()")
     g.goto('http://127.0.0.1:8124/testes/mock.html');P.append(g)
-  H=P[0];H.fill('#nome','Victor');H.click('#cria');cod=H.evaluate("location.hash.slice(1)")
+  H=P[0];H.fill('#nome','Victor');H.click('#cria');H.click('#mnao');cod=H.evaluate("location.hash.slice(1)")
   for i,n in((1,'Maria'),(2,'Zé')):P[i].fill('#nome',n);P[i].fill('#cod',cod);P[i].click('#ent')
   time.sleep(1);H.click('[data-j=nave]');H.click('#jogar');[g.wait_for_selector('#otx',timeout=15000) for g in P];time.sleep(.4);P[1].screenshot(path='n1.png')
   t=time.time();ok=False

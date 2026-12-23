@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7e4a29">
 <meta name="description" content="Três jogos para a família toda jogar junto, cada um no seu celular.">
+<meta property="og:title" content="Fuzuê"><meta property="og:description" content="Três jogos para a família toda jogar junto, cada um no seu celular."><meta property="og:image" content="https://victorlemecosta.github.io/fuzue/icones/512.png">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png"><meta name="apple-mobile-web-app-title" content="Fuzuê">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#3a1f10;--papel:#fff3d9;--papel2:#f3dfb3;--borda:#f0d6a2;--mad:#a8652f;--mad2:#8a4d20;--esc:#4a2611;--verm:#cf3520;--verm2:#7d180c;--amar:#ffc52e;--amar2:#a86c00;--tq:#0f756d;--tq2:#07423d;--bg:#7e4a29;--ti:"Lilita One",Impact,sans-serif}
@@ -60,6 +62,9 @@ input::placeholder{color:#7a5636;opacity:1}
 .poste b{display:block;font:400 clamp(16px,4.8vw,19px)/1.05 var(--ti);padding:9px 3px 0}
 .poste[aria-pressed=true]{box-shadow:0 6px 0 #3d1f0d,0 0 0 5px var(--amar);margin-top:12px}.poste:disabled{cursor:default}
 #qr{flex:none;width:84px;padding:0;background:none}.conv{padding:12px 13px;display:flex;gap:10px;align-items:center}.conv p{font-size:14px;line-height:1.2}.conv .t{font-size:clamp(30px,9.8vw,40px);letter-spacing:1px}.conv .b{width:auto;padding-inline:11px;font-size:17px}
+#convite{display:grid;gap:12px}#convite h2{font-size:clamp(24px,7.4vw,30px)}#convite p{font-size:16px;line-height:1.3;overflow-wrap:anywhere}#convite p b{font:400 25px/1 var(--ti);letter-spacing:1px}#convite .rots{min-height:29px;align-items:center}
+.qrg svg{width:80%!important;margin:10%}.qrg{background:#fff;border-radius:14px;width:min(100%,100dvh - 390px);min-width:190px;justify-self:center}
+.lks{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;margin:-4px 0 -6px}[hidden]{display:none!important}
 /* etiquetas com nome: presas aos bonecos no 3D, em lista sem ele */
 .rots{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
 .rots>div{display:inline-flex;align-items:center;gap:5px;background:var(--c);color:#fff;border-radius:9px;padding:4px 8px;font-size:14px;line-height:1.1;white-space:nowrap;box-shadow:0 0 0 3px var(--papel)}
@@ -322,39 +327,49 @@ function monta(k,html){if(chave===k)return false;chave=k;nova=Date.now();app.cla
 
 function novoS(s){const troca=S?.g!==s.g||(s.g==='corrida'&&s.s!==S.s);if(troca)L={};S=s;pinta()}
 function pinta(){
+  poeGente();
   if(!papel)return casa();
   if(!S){document.body.dataset.g='';if(monta('esp',`${cena('capa','flex:1;min-height:150px')}<div class="papel col c"><h1 style="font-size:34px">Procurando a sala ${esc(sala)}</h1><p id="proc">Confira se o anfitrião está com o jogo aberto.</p><button class="b" id="volta">Voltar</button></div>`))$('#volta').onclick=()=>sai();return}
   document.body.dataset.g=S.g==='bomba'&&S.f==='boom'?'boom':S.g;
   aoChacoalhar=null;
   ({lobby:tLobby,bomba:tBomba,nave:tNave,corrida:tCorrida})[S.g]?.();
 }
+/* o navegador avisa quando o jogo pode virar aplicativo */
+let instala=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instala=e;const b=$('#inst');if(b)b.hidden=false});addEventListener('appinstalled',()=>{instala=null;const b=$('#inst');if(b)b.hidden=true});
 function casa(){
   const h=(location.hash.slice(1).match(/^[A-Za-z]{4}$/)||[''])[0].toUpperCase(),v=guarda.get('volta'),vv=v&&Date.now()-v.t<3*36e5&&eu.nome?v:null;
   if(!monta('casa',`<h1 class="placa pend logo">Fuzuê</h1>${cena('capa','flex:1;min-height:110px',batata)}
   <div class="papel col">${vv?`<button class="b r" id="vol">Voltar para a sala ${esc(vv.sala)}</button>`:''}
   <div class="l"><label id="fl" class="selfie" ${eu.foto?`style="background-image:url(${eu.foto})"`:''}><span id="fav">${eu.foto?'':'<svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>'}</span><input type="file" id="foto" accept="image/*" capture="user" aria-label="Tirar selfie"></label><input type="text" class="g" id="nome" maxlength="14" placeholder="Seu nome" autocomplete="off" aria-label="Seu nome" value="${esc(eu.nome)}"></div>
   <div class="l"><input type="text" class="g" id="cod" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código da sala" value="${h}"><button class="b ${vv?'':'r'} g" id="ent">Entrar</button></div>
-  <button class="b" id="cria">Criar uma sala</button><button class="lk" id="tv" style="margin:-4px 0 -6px">Usar esta tela como telão</button></div>`))return;
+  <button class="b" id="cria">Criar uma sala</button><div class="lks"><button class="lk" id="tv">Usar como telão</button><button class="lk" id="inst" ${instala?'':'hidden'}>Instalar no celular</button></div></div>`))return;
   const quem=()=>{const n=$('#nome').value.trim();if(!n){aviso('Primeiro, escreva seu nome.');$('#nome').focus();return false}eu.nome=n.slice(0,14);guarda.set('eu',eu);return true};
   const cod=()=>{const c=$('#cod').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){aviso('Digite as 4 letras da sala.');return ''}return c};
-  $('#cria').onclick=()=>{if(quem()){const A='ABCDEFGHJKLMNPRSTUVXZ';entra('host',Array.from({length:4},()=>pick(A)).join(''))}};
+  $('#cria').onclick=()=>{if(quem()){const A='ABCDEFGHJKLMNPRSTUVXZ';entra('host',Array.from({length:4},()=>pick(A)).join(''));convite()}};
   $('#ent').onclick=()=>{let c;if(quem()&&(c=cod()))entra('jog',c)};
+  $('#inst').onclick=async()=>{const i=instala;if(!i)return;instala=null;$('#inst').hidden=true;await i.prompt()};
   $('#tv').onclick=()=>{const c=cod();if(c)entra('tv',c)};
   if(vv)$('#vol').onclick=()=>entra(vv.papel,vv.sala);
   $('#foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const l=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-l)/2,(i.height-l)/2,l,l,0,0,96,96);eu.foto=fotoOk(c.toDataURL('image/jpeg',.65));guarda.set('eu',eu);URL.revokeObjectURL(u);const a=$('#fav');if(a){$('#fl').style.backgroundImage=`url(${eu.foto})`;a.textContent=''}};i.onerror=()=>aviso('Não consegui abrir essa foto.');i.src=u};
 }
 let escolha='';
+/* convite: QR code em tela cheia, com quem já entrou aparecendo na hora */
+const linkSala=()=>location.href.split('#')[0]+'#'+sala;
+const qrSvg=()=>{try{const q=qrcode(0,'M');q.addData(linkSala());q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace('<svg ','<svg aria-hidden="true" style="width:100%;height:auto;display:block" ')}catch{return''}};
+function convite(){const m=$('#modal'),url=linkSala();m.firstElementChild.innerHTML=`<div id="convite"><h2>Aponte a câmera para jogar</h2><div class="qrg" role="img" aria-label="QR code da sala ${esc(sala)}">${qrSvg()}</div><p>Sem câmera? Código <b>${esc(sala)}</b> em<br>${esc(url.replace(/^https?:\/\//,'').replace(/\/?(index\.html)?#.*$/,''))}</p><div class="rots" id="cgente"></div><button class="b r" id="mnao">${papel==='host'?'Escolher o jogo':'Fechar'}</button><button class="b q" id="mlink">Mandar o link</button></div>`;
+  m.style.display='grid';poeGente();$('#mnao').onclick=()=>m.style.display='none';
+  $('#mlink').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'Fuzuê',text:'Vem jogar Fuzuê! Sala '+sala,url});else{await navigator.clipboard.writeText(url);aviso('Link copiado.')}}catch{}}}
+function poeGente(){const c=$('#cgente');if(!c)return;if(S?.g!=='lobby'){$('#modal').style.display='none';c.closest('#convite').remove();return}
+  const o=ros.filter(p=>p.on),h=o.length>8?`<span>${o.length} pessoas na sala</span>`:o.length>1?o.map(p=>etiq(p.id)).join(''):'<span>Esperando alguém entrar…</span>';if(c._h!==h){c._h=h;c.innerHTML=h}}
 function tLobby(){
-  const url=location.href.split('#')[0]+'#'+sala,h=papel==='host',on=ros.filter(p=>p.on).length,qual=()=>escolha||(on<2?'corrida':'bomba'),diz=()=>on<2?(qual()==='corrida'?'Treinar sozinho':'Jogar'):'Jogar com os '+on;
+  const h=papel==='host',on=ros.filter(p=>p.on).length,qual=()=>escolha||(on<2?'corrida':'bomba'),diz=()=>on<2?(qual()==='corrida'?'Treinar sozinho':'Jogar'):'Jogar com os '+on;
   if(!monta('lobby',`<div class="topo"><h1 class="ol">${h?'Escolha o jogo':'Sala '+esc(sala)}</h1><button class="mini" id="sair">Sair</button></div>
   <div class="trilho"></div><div class="postes">${JOGOS.map(([g,n,d,s,c])=>`<button class="poste" data-j="${g}" title="${d}" ${h?`aria-pressed="${g===qual()}"`:'disabled'}><span style="background:${c}">${ICO[g]?`<img src="${ICO[g]}" alt="">`:s}</span><b>${n.replace('-','-<br>').replace(/ (?=\S+$)/,'<br>')}</b></button>`).join('')}</div>
   ${cena('turma','flex:1;min-height:150px')}<div class="pl rots ${ros.length>8?'':'solto'}">${ros.map(p=>etiq(p.id,p.v?`<i aria-label="${p.v} vitória${p.v>1?'s':''}">★${p.v}</i>`:'',p.on?'':'off')).join('')}</div>
-  <div class="papel conv"><button id="qr" aria-label="Ampliar o QR code"></button><div class="g"><p>Aponte a câmera ou digite</p><div class="t">${esc(sala)}</div></div><button class="b q p" id="conv">Convidar</button></div>
+  <div class="papel conv"><button id="qr" aria-label="Ampliar o QR code"></button><div class="g"><p>Aponte a câmera ou digite</p><div class="t">${esc(sala)}</div></div><button class="b q p" id="conv">Mostrar<br>QR code</button></div>
   ${h?`<button class="b r gg" id="jogar">${diz()}</button>`:'<p class="papel c">O anfitrião está escolhendo o jogo.</p>'}`))return;
-  let qr='';try{const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace('<svg ','<svg style="width:100%;height:auto;display:block" ');$('#qr').innerHTML=qr}catch{}
-  $('#qr').onclick=()=>{const m=$('#modal');m.firstElementChild.innerHTML=`<div style="background:#fff;padding:16px;border-radius:12px">${qr}</div><h2 style="font-size:44px">${esc(sala)}</h2><button class="b" id="mnao">Fechar</button>`;m.style.display='grid';$('#mnao').onclick=()=>m.style.display='none'};
+  $('#qr').innerHTML=qrSvg();$('#qr').onclick=$('#conv').onclick=convite;
   $('#sair').onclick=()=>modal(h?'Fechar a sala para todos?':'Sair da sala?',h?'Fechar sala':'Sair',()=>sai());
-  $('#conv').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'Fuzuê',text:'Entra na sala '+sala,url});else{await navigator.clipboard.writeText(url);aviso('Link copiado.')}}catch{}};
   if(h){const P=[...app.querySelectorAll('[data-j]')];P.forEach(b=>b.onclick=()=>{escolha=b.dataset.j;som.liga();som.t(520,.06);P.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#jogar').textContent=diz()});$('#jogar').onclick=()=>{som.liga();comeca(qual())}}
 }
 

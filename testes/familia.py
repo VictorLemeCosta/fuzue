@@ -16,7 +16,7 @@ with sync_playwright() as p:
     g.add_init_script("(()=>{const m={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=v}})})()")
     g.goto('http://127.0.0.1:%d/testes/mock.html'%srv.server_port);P.append(g)
   nm=['Victor','Maria','Zé','Tia Lúcia'];H=P[0]
-  H.screenshot(path='s_casa.png');H.fill('#nome',nm[0]);H.click('#cria');cod=H.evaluate("location.hash.slice(1)")
+  H.screenshot(path='s_casa.png');H.fill('#nome',nm[0]);H.click('#cria');H.click('#mnao');cod=H.evaluate("location.hash.slice(1)")
   for i in range(1,N):P[i].fill('#nome',nm[i]);P[i].fill('#cod',cod);P[i].click('#ent')
   TV=P[N];TV.fill('#cod',cod);TV.click('#tv');time.sleep(1.5);H.screenshot(path='s_lobby.png',full_page=True)
   print('lobby',[g.locator('.pl>div').count() for g in P])

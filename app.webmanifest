@@ -1,0 +1,17 @@
+{
+  "name": "Fuzuê",
+  "short_name": "Fuzuê",
+  "description": "Três jogos para a família toda jogar junto, cada um no seu celular.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7e4a29",
+  "theme_color": "#7e4a29",
+  "icons": [
+    { "src": "icones/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
